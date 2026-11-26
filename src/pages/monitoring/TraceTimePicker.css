@@ -1,0 +1,23 @@
+.trace-time-panel{width:520px;max-width:calc(100vw - 56px);padding:10px 8px 6px;color:#1d2939}
+.trace-time-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid #edf0f4}
+.trace-time-heading b{font-size:16px;font-weight:600}
+.trace-time-zone{display:flex;align-items:center;gap:6px;font-size:12px;color:#86909c;background:#f6f8fa;padding:5px 8px;border-radius:6px}
+.trace-time-groups{display:grid;gap:16px;padding:18px 0}
+.trace-time-section-title{font-size:12px;font-weight:500;color:#86909c;margin-bottom:8px}
+.trace-time-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.trace-time-presets button{display:flex;align-items:center;justify-content:center;gap:5px;height:34px;border:1px solid #e8ecf2;border-radius:6px;background:#fff;cursor:pointer;color:#475467;font:inherit;font-size:13px;transition:background .15s,border-color .15s,color .15s}
+.trace-time-presets button:hover{background:#f0f7ff;border-color:#91caff;color:#1677ff}
+.trace-time-presets button.is-selected{background:#eaf3ff;border-color:#91bfff;color:#1677ff;font-weight:500}
+.trace-time-presets button .anticon{font-size:11px}
+.trace-time-presets button:focus-visible{outline:2px solid #1677ff;outline-offset:2px}
+.trace-time-custom-title{border-top:1px solid #edf0f4;padding-top:16px;color:#344054}
+.trace-time-custom{display:flex;gap:10px;align-items:flex-end}
+.trace-time-custom label{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.trace-time-custom label>span{font-size:12px;color:#86909c}
+.trace-time-custom input{font-size:12px;height:34px;font-variant-numeric:tabular-nums;padding:4px 8px}
+.trace-time-separator{color:#b0b8c4;line-height:34px}
+.trace-time-actions{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px}
+.trace-time-actions>span{font-size:12px;color:#98a2b3}
+.trace-time-actions .ant-btn{font-size:13px;border-radius:6px}
+.trace-time-error{color:#ff4d4f;font-size:12px;margin-top:8px}
+@media(max-width:560px){.trace-time-presets{grid-template-columns:repeat(3,minmax(0,1fr))}.trace-time-heading{gap:8px}.trace-time-zone{font-size:11px}.trace-time-custom{flex-direction:column;align-items:stretch}.trace-time-separator{display:none}.trace-time-actions>span{max-width:130px}}

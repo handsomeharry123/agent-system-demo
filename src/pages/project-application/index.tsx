@@ -1505,7 +1505,7 @@ export function ProjectApplicationDetail() {
       currentStageCompleted={lifecycleStage === '立项' && record.status === '立项通过'}
       stagePaths={{ '立项': `/app/project-application/detail/${encodeURIComponent(record.id)}` }}
     />
-    <RecordContent record={record} />
+    <RecordContent record={record} reviewer={record.reviewer || '--'} />
     {record.reviewNote && <Card title="审核结论" bordered={false}><Descriptions><Descriptions.Item label="结论"><Tag color={statusColor[record.status]}>{record.status}</Tag></Descriptions.Item><Descriptions.Item label="具体说明">{record.reviewNote}</Descriptions.Item></Descriptions></Card>}
     <ApprovalTimeline items={getProjectApprovalTimeline(record)} />
     <Card bordered={false} style={{ textAlign: 'right' }}><Button onClick={() => navigate(-1)}>返回</Button></Card>

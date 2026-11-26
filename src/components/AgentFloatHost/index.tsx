@@ -1,3 +1,4 @@
+import AssistantDock from '../AssistantDock';
 /**
  * 统一台账中心 - 智能化升级(全站 Agent 浮窗宿主)
  * §3.1.1 + §3.1.2 + §3.2.2 + §3.3 全局 Agent 浮窗宿主组件
@@ -387,7 +388,7 @@ export const AgentFloatHost: React.FC = () => {
   if (!showRobot) return null;
 
   return (
-    <>
+    <AssistantDock open={open} left={robotPos.left} top={robotPos.top} onOpen={() => setOpen(true)}>
       {/* ===== 右下角浮动机器人 icon(完全复用接入中心 AgentRobotIcon) ===== */}
       <div
         ref={robotRef}
@@ -481,7 +482,7 @@ export const AgentFloatHost: React.FC = () => {
           onViewDetail={pageKind === 'detail' ? handleViewDetail : undefined}
         />
       )}
-    </>
+    </AssistantDock>
   );
 };
 

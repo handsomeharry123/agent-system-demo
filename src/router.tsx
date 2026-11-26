@@ -1,3 +1,4 @@
+import TraceAnalysis from './pages/monitoring/TraceAnalysis';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { RouteObject } from 'react-router';
 
@@ -335,6 +336,7 @@ const routes: RouteObject[] = [
           { path: 'cost', element: <CostV18 /> },
           // 5. 安全监控
           { path: 'security', element: <SecurityV21 /> },
+          { path: 'traces', element: <TraceAnalysis /> },
           // 运行监控报告详情页
           { path: 'report', element: <MonitoringReport /> },
           // 5. 告警规则管理（仅管理员）

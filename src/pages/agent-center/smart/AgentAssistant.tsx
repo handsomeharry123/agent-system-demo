@@ -1,3 +1,5 @@
+import TraceWelcome from '../../monitoring/TraceWelcome';
+import AssistantDock from '../../../components/AssistantDock';
 /**
  * §3.1.1 Agent 对话浮层
  *
@@ -395,6 +397,27 @@ const recognizeText = async (text: string): Promise<RecognizeResult> => {
 const CHAT_WIDTH = 480;
 const CHAT_HEIGHT = 660;
 const CHAT_BOTTOM_OFFSET = 40;
+const recommendedFollowUps = (question: string, answer: string): string[] => {
+  const trace = answer.match(/Trace ID[：:]\s*([a-zA-Z0-9-]+)/)?.[1];
+  const scope = trace ? `Trace ID：${trace}，` : '';
+  if (/费用|成本|Token|降本/i.test(question)) return [
+    `${scope}哪些调用节点消耗的 Token 最多？`,
+    `${scope}如何进一步降低成本？`,
+    '最近一小时内，哪些链路执行失败？原因是什么？',
+  ];
+  if (/慢|耗时|延迟|性能/.test(question)) return [
+    `${scope}哪个调用节点耗时最长？`,
+    `${scope}如何优化响应速度？`,
+    '最近一小时内，哪个会话费用最高？如何降本？',
+  ];
+  if (/失败|异常|错误|告警/.test(question)) return [
+    `${scope}失败的具体原因是什么？`,
+    `${scope}应该如何排查和修复？`,
+    '最近一小时内，哪个调用节点耗时最长？',
+  ];
+  return ['能进一步分析具体原因吗？', '有哪些可执行的优化建议？', '应该如何验证优化效果？'];
+};
+
 const HIDDEN_CHAT_MESSAGE_TYPES = new Set(['historical-plan', 'pre-audit-summary', 'pre-audit-issue']);
 
 // ──────────────────────────────────────────────────────────────────────
@@ -491,6 +514,15 @@ const savePos = (pos: FloatPos) => {
 
 const AgentAssistant = () => {
   const [open, setOpen] = useState(false);
+  const [sessionAnalysis, setSessionAnalysis] = useState<string | null>('会话');
+  useEffect(() => {
+    const show = (event: Event) => { setSessionAnalysis((event as CustomEvent<{tab?: string}>).detail?.tab || '会话'); setOpen(true); const question = (event as CustomEvent<{question?: string}>).detail?.question; if (question) setInput(question); };
+    const sync = (event: Event) => setSessionAnalysis((event as CustomEvent<{tab: string}>).detail.tab);
+    window.addEventListener('monitoring-session-ai-context', sync);
+    window.addEventListener('monitoring-session-ai-open', show);
+    return () => { window.removeEventListener('monitoring-session-ai-open', show); window.removeEventListener('monitoring-session-ai-context', sync); };
+  }, []);
+
   const [mood, setMood] = useState<AgentMood>('idle');
   const [hover, setHover] = useState(false);
   const [input, setInput] = useState('');
@@ -999,8 +1031,8 @@ const AgentAssistant = () => {
   }, []);
 
   // ─── 输入发送 ───
-  const sendText = () => {
-    const text = input.trim();
+  const sendText = (question?: string) => {
+    const text = (question ?? input).trim();
     if (!text) return;
     addMessage({ role: 'user', type: 'text', content: text });
     setInput('');
@@ -1032,6 +1064,12 @@ const AgentAssistant = () => {
         type: 'text',
         content: answerEvaluationReportQuestion(text, (window as any).__evaluationReportContext),
       });
+      return;
+    }
+    if (location.pathname === '/app/monitoring/traces') {
+      let answer = '请提供要分析的会话、链路或调用节点问题。';
+      window.dispatchEvent(new CustomEvent('monitoring-trace-question', { detail: { text, respond: (value: string) => { answer = value; } } }));
+      addMessage({ role: 'agent', type: 'text', content: answer });
       return;
     }
     if (location.pathname === '/app/monitoring/business') {
@@ -1253,7 +1291,7 @@ const AgentAssistant = () => {
   };
 
   const handleSend = () => {
-    if (location.pathname === '/app/monitoring/business' || location.pathname === '/app/monitoring/status' || location.pathname === '/app/monitoring/cost' || location.pathname === '/app/monitoring/alert-rules' || /^\/app\/monitoring\/alert-events(?:\/[^/]+)?$/.test(location.pathname)) {
+    if (location.pathname === '/app/monitoring/traces' || location.pathname === '/app/monitoring/business' || location.pathname === '/app/monitoring/status' || location.pathname === '/app/monitoring/cost' || location.pathname === '/app/monitoring/alert-rules' || /^\/app\/monitoring\/alert-events(?:\/[^/]+)?$/.test(location.pathname)) {
       sendText();
       return;
     }
@@ -1509,7 +1547,7 @@ const AgentAssistant = () => {
   if (shouldHideFloatEntry) return null;
 
   return (
-    <>
+    <AssistantDock open={open} left={pos.left} top={pos.top} onOpen={() => setOpen(true)}>
       {/* §3.1.1 隐藏文件输入：新建注册页气泡「上传材料」触发 */}
       <input
         ref={hiddenUploadRef}
@@ -2324,14 +2362,24 @@ const AgentAssistant = () => {
               background: '#FAFAFA',
             }}
           >
-            {visibleMessages.map((m) => (
-              <AgentMessageBubble
-                key={m.id}
-                msg={m}
-                onAcknowledge={ackField}
-                onAcknowledgeFields={ackBatch}
-              />
-            ))}
+            {sessionAnalysis && location.pathname === '/app/monitoring/traces' && (
+              <div className="trace-analysis-chat-welcome"><TraceWelcome tab={sessionAnalysis} onSelect={question => sendText(question)} /></div>
+            )}
+            {visibleMessages.map((m, index) => {
+              const previousQuestion = visibleMessages.slice(0, index).reverse().find(item => item.role === 'user');
+              const followUps = m.role === 'agent' && m.type === 'text' && previousQuestion
+                ? recommendedFollowUps(String(previousQuestion.content), String(m.content)).filter(q => q !== previousQuestion.content).slice(0, 3)
+                : [];
+              return <div key={m.id}>
+                <AgentMessageBubble msg={m} onAcknowledge={ackField} onAcknowledgeFields={ackBatch} />
+                {followUps.length > 0 && <div style={{ margin: '0 0 16px', maxWidth: '100%' }}>
+                  <div style={{ color: '#8c8c8c', fontSize: 12, marginBottom: 6 }}>推荐追问</div>
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
+                    {followUps.map(question => <button key={question} type="button" onClick={() => sendText(question)} style={{ border: '1px solid #d6e4ff', borderRadius: 8, padding: '7px 12px', background: '#f0f5ff', color: '#1677ff', textAlign: 'left', cursor: 'pointer', maxWidth: '100%', overflowWrap: 'anywhere' }}>{question}</button>)}
+                  </div>
+                </div>}
+              </div>;
+            })}
             <div ref={msgEndRef} />
           </div>
 
@@ -2397,7 +2445,7 @@ const AgentAssistant = () => {
                   }
                 }}
                 autoSize={{ minRows: 1, maxRows: 4 }}
-                placeholder="描述你的智能体，或粘贴链接（Enter 发送）"
+                placeholder={location.pathname === "/app/monitoring/traces" ? "输入链路分析问题（Enter 发送）" : "描述你的智能体，或粘贴链接（Enter 发送）"}
                 style={{ resize: 'none' }}
               />
               <Button
@@ -2422,7 +2470,7 @@ const AgentAssistant = () => {
           to   { opacity: 1; transform: translateY(0)   scale(1); }
         }
       `}</style>
-    </>
+    </AssistantDock>
   );
 };
 

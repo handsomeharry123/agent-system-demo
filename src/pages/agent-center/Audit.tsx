@@ -962,12 +962,10 @@ const Audit = () => {
         {confirming === '通过' ? (
           <Space direction="vertical">
             <Text>确认将该注册申请审核通过？</Text>
-            <Text type="secondary">通过后系统将自动同步至统一台账中心。</Text>
           </Space>
         ) : (
           <Space direction="vertical">
             <Text>确认将该注册申请退回修改？</Text>
-            <Text type="secondary">退回后申请人可在「退回修改」列表中编辑重提。</Text>
           </Space>
         )}
       </Modal>

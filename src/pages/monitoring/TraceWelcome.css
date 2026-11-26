@@ -1,0 +1,48 @@
+.trace-welcome{padding:24px;background:linear-gradient(145deg,#f3f7ff 0%,#fff 55%);border:1px solid #e5ebf5;border-radius:18px;margin-bottom:16px;color:#1e293b;box-shadow:0 4px 20px #213d6510}
+.trace-welcome-eyebrow{color:#3973d9;font-size:12px;font-weight:600;letter-spacing:1px;margin-bottom:12px}
+.trace-welcome h3{font-size:20px;line-height:1.5;margin:0 0 10px;font-weight:650}
+.trace-welcome p{font-size:14px;line-height:1.85;color:#64748b;margin:0 0 22px}
+.trace-welcome-options{display:grid;gap:10px}
+.trace-welcome-options button{display:flex;align-items:center;gap:12px;width:100%;padding:14px;text-align:left;background:#fff;border:1px solid #e4eaf3;border-radius:11px;color:#334155;font:inherit;font-size:14px;line-height:1.65;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s}
+.trace-welcome-options button:hover{background:#f5f9ff;border-color:#91b8f5;box-shadow:0 3px 10px #1677ff10}
+.trace-welcome-options button:focus-visible{outline:2px solid #1677ff;outline-offset:3px}
+.trace-welcome-number{flex-shrink:0;background:#edf4ff;color:#4880d5;border-radius:7px;padding:3px 6px;font-size:11px;font-weight:600}
+.trace-welcome-arrow{margin-left:auto;flex-shrink:0;color:#8ca4c7}
+.trace-entry-welcome{position:fixed;right:32px;bottom:100px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 160px);overflow:auto;z-index:1100;filter:drop-shadow(0 12px 25px #23395820)}
+.trace-entry-welcome .trace-welcome{margin:0;padding:22px}.trace-entry-close{position:absolute;right:12px;top:10px;border:0;background:transparent;color:#94a3b8;font-size:24px;cursor:pointer;z-index:1}
+
+/* Page welcome uses the same compact speech bubble as the system assistant. */
+.trace-entry-welcome{right:126px;bottom:148px;width:min(360px,calc(100vw - 32px));overflow:visible;filter:none}
+.trace-entry-welcome .trace-welcome{position:relative;padding:10px 12px;background:#fff;border:1px solid #91caff;border-radius:12px;color:#262626;box-shadow:0 6px 24px rgba(22,119,255,.12);font-size:12px;line-height:1.5}
+.trace-entry-welcome .trace-welcome::after{content:"";position:absolute;right:18px;bottom:-6px;width:10px;height:10px;background:#fff;border-right:1px solid #91caff;border-bottom:1px solid #91caff;transform:rotate(45deg)}
+.trace-entry-welcome .trace-welcome-eyebrow{color:#1677ff;font-size:13px;font-weight:600;letter-spacing:0;margin:0 20px 4px 0}
+.trace-entry-welcome .trace-welcome h3{display:none}
+.trace-entry-welcome .trace-welcome p{margin:4px 4px 10px;font-size:12px;line-height:1.5;color:#262626}
+.trace-entry-welcome .trace-welcome-options{gap:4px}
+.trace-entry-welcome .trace-welcome-options button{padding:5px 6px;gap:6px;border:0;border-radius:4px;background:transparent;color:#1677ff;font-size:12px;line-height:1.5}
+.trace-entry-welcome .trace-welcome-options button:hover{background:#e6f4ff;box-shadow:none}
+.trace-entry-welcome .trace-welcome-number{display:none}
+.trace-entry-welcome .trace-welcome-arrow{color:#91caff;font-size:12px}
+.trace-entry-close{right:8px;top:6px;font-size:14px;line-height:20px;color:#999;padding:0 3px}
+.trace-entry-close:hover{color:#1677ff}
+.trace-entry-close:focus-visible{outline:2px solid #1677ff;outline-offset:2px}
+@media(max-width:600px){.trace-entry-welcome{right:16px;bottom:148px}}
+/* Match the system welcome bubble's surface, pointer and action treatment. */
+.trace-entry-welcome .trace-welcome{box-shadow:0 8px 24px rgba(22,119,255,.18);color:#1f1f1f;cursor:pointer}
+.trace-entry-welcome .trace-welcome::after{width:12px;height:12px;border-bottom:0;border-top:1px solid #91caff;border-right:1px solid #91caff;box-shadow:2px -2px 4px rgba(22,119,255,.06)}
+.trace-entry-close{top:4px;right:8px;font-size:11px;padding:2px}
+.trace-entry-welcome .trace-welcome-options button{font-size:13px;padding:4px 6px}
+.trace-entry-welcome .trace-welcome-arrow{display:none}
+/* Cover the bottom seam and draw only the two exposed edges of the tail. */
+.trace-entry-welcome .trace-welcome::after{bottom:-7px;border-top:0;border-left:0;border-right:1px solid #91caff;border-bottom:1px solid #91caff;box-shadow:none}
+
+/* Match AgentMessageBubble typography and surface inside the shared chat panel. */
+.trace-analysis-chat-welcome .trace-welcome{width:84%;max-width:84%;box-sizing:border-box;margin:0 0 12px;padding:10px 14px;background:#fff;border:1px solid #f0f0f0;border-radius:4px 12px 12px 12px;color:#1f1f1f;font-size:13px;line-height:1.6;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.trace-analysis-chat-welcome .trace-welcome-eyebrow{display:none}
+.trace-analysis-chat-welcome .trace-welcome h3{display:inline;font-size:13px;font-weight:400;line-height:1.6;margin:0}
+.trace-analysis-chat-welcome .trace-welcome p{display:inline;margin:0;font-size:13px;line-height:1.6;color:#1f1f1f}
+.trace-analysis-chat-welcome .trace-welcome-options{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:12px;padding-top:8px;border-top:1px solid #f0f0f0}
+.trace-analysis-chat-welcome .trace-welcome-options button{display:block;width:auto;max-width:100%;padding:3px 8px;border:1px solid #91caff;border-radius:6px;background:#fff;color:#1677ff;font-family:inherit;font-size:13px;line-height:1.6;text-align:left;box-shadow:none;overflow-wrap:anywhere;transition:background .18s,border-color .18s}
+.trace-analysis-chat-welcome .trace-welcome-options button:hover{background:#e6f4ff;border-color:#1677ff;box-shadow:none}
+.trace-analysis-chat-welcome .trace-welcome-number,.trace-analysis-chat-welcome .trace-welcome-arrow{display:none}
+@media(max-width:480px){.trace-analysis-chat-welcome .trace-welcome{width:94%;max-width:94%}}

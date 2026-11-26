@@ -266,7 +266,6 @@ const CreateTask = () => {
     <div style={{ padding: 24, background: '#F5F5F5', minHeight: '100%' }}>
       <PageHeader
         title={presetTask ? `编辑评测任务：${presetTask.agentName}` : '新建评测任务'}
-        subTitle="选择智能体并配置评测维度与测试样本量（三档样本量，一档统辖全维度）"
         showBack
         onBack={() => navigate('/app/evaluation/tasks')}
       />

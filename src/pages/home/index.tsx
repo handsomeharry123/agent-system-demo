@@ -4746,7 +4746,7 @@ const MessageBubble = ({
             />
           )}
           {!isUser && msg.evaluationPendingTable && (
-            <EvaluationPendingTableView table={msg.evaluationPendingTable} />
+            <EvaluationPendingTableView table={msg.evaluationPendingTable} onQuickAction={onQuickAction} />
           )}
           {!isUser && msg.evaluationConfirmTable && (
             <EvaluationConfirmTableView table={msg.evaluationConfirmTable} />
@@ -5650,66 +5650,37 @@ const evaluationLevelTagColor = (level?: string): string => {
   return 'default';
 };
 
-const EvaluationPendingTableView = ({ table }: { table: EvaluationPendingTable }) => (
-  <div
-    style={{
-      marginTop: 10,
-      border: '1px solid #E5E7EB',
-      background: '#FFFFFF',
-      borderRadius: 8,
-      overflow: 'hidden',
-    }}
-    data-testid="home-v1-evaluation-pending-table"
-  >
-    <div style={{ padding: '8px 10px', borderBottom: '1px solid #F0F0F0' }}>
-      <Text strong style={{ fontSize: 12 }}>
-        待评测清单（{table.rows.length}）
-      </Text>
-      <Text type="secondary" style={{ fontSize: 12, marginLeft: 8 }}>
-        评测档位：快速 30% / 标准 60% / 深度 100%
-      </Text>
+const EvaluationPendingTableView = ({ table, onQuickAction }: { table: EvaluationPendingTable; onQuickAction?: (text: string) => void }) => {
+  const [selected, setSelected] = useState<string[]>([]);
+  const [level, setLevel] = useState('标准评测');
+  const all = table.rows.length > 0 && selected.length === table.rows.length;
+  return (
+    <div data-testid="home-v1-evaluation-pending-table" style={{ marginTop: 12, border: '1px solid #E5E7EB', borderRadius: 8, overflow: 'hidden', background: '#fff' }}>
+      <div style={{ padding: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+        <Checkbox checked={all} indeterminate={selected.length > 0 && !all} onChange={(e) => setSelected(e.target.checked ? table.rows.map((row) => row.code) : [])}>全选</Checkbox>
+        <Text type="secondary">已选 {selected.length} / {table.rows.length}</Text>
+      </div>
+      <div style={{ overflowX: 'auto', maxHeight: 400, overflowY: 'auto' }}>
+        <table style={{ width: '100%', minWidth: 600, borderCollapse: 'collapse', fontSize: 13 }}>
+          <thead style={{ position: 'sticky', top: 0, background: '#FAFAFA', zIndex: 1 }}><tr>
+            {['选择', '智能体名称', '所属科室', '版本', '风险等级'].map((label) => <th key={label} style={monitorThStyle}>{label}</th>)}
+          </tr></thead>
+          <tbody>{table.rows.map((row) => <tr key={row.code} style={{ background: selected.includes(row.code) ? '#F0F5FF' : '#fff' }}>
+            <td style={monitorTdStyle}><Checkbox aria-label={`选择${row.name}`} checked={selected.includes(row.code)} onChange={(e) => setSelected((prev) => e.target.checked ? [...prev, row.code] : prev.filter((code) => code !== row.code))} /></td>
+            <td style={{ ...monitorTdStyle, minWidth: 180 }}><div>{row.name}</div><Text type="secondary" style={{ fontSize: 12 }}>{row.code}</Text></td>
+            <td style={monitorTdStyle}>{row.department}</td><td style={monitorTdStyle}>{row.version}</td>
+            <td style={monitorTdStyle}><Tag color={evaluationRiskTagColor(row.riskLevel)}>{row.riskLevel === '中等风险' ? '中风险' : row.riskLevel}</Tag></td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+      <div style={{ padding: 12, borderTop: '1px solid #F0F0F0', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <span>统一评测档位</span>
+        <Select aria-label="统一评测档位" value={level} onChange={setLevel} style={{ width: 160 }} options={['快速评测', '标准评测', '深度评测'].map((value) => ({ value, label: value }))} />
+        <Button type="primary" disabled={!selected.length} onClick={() => onQuickAction?.(`${selected.join('、')}，${level}`)}>下一步（{selected.length}）</Button>
+      </div>
     </div>
-    <div style={{ overflowX: 'auto' }}>
-      <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 760, fontSize: 12 }}>
-        <thead>
-          <tr style={{ background: '#FAFAFA', color: '#595959' }}>
-            <th style={monitorThStyle}>序号</th>
-            <th style={monitorThStyle}>智能体编号</th>
-            <th style={monitorThStyle}>智能体名称</th>
-            <th style={monitorThStyle}>所属科室</th>
-            <th style={monitorThStyle}>版本</th>
-            <th style={monitorThStyle}>风险等级</th>
-            <th style={monitorThStyle}>评测档位</th>
-          </tr>
-        </thead>
-        <tbody>
-          {table.rows.map((row, index) => (
-            <tr key={row.id}>
-              <td style={monitorTdStyle}>{index + 1}</td>
-              <td style={monitorTdStyle}>{row.code}</td>
-              <td style={{ ...monitorTdStyle, minWidth: 160 }}>{row.name}</td>
-              <td style={monitorTdStyle}>{row.department}</td>
-              <td style={monitorTdStyle}>{row.version}</td>
-              <td style={monitorTdStyle}>
-                <Tag color={evaluationRiskTagColor(row.riskLevel)} style={{ marginInlineEnd: 0 }}>
-                  {row.riskLevel}
-                </Tag>
-              </td>
-              <td style={monitorTdStyle}>
-                <Tag color="default" style={{ marginInlineEnd: 0 }}>
-                  待选择
-                </Tag>
-                {row.riskLevel === '高风险' && (
-                  <div style={{ color: '#CF1322', fontSize: 11, marginTop: 2 }}>高度关注，建议深度评测</div>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </div>
-);
+  );
+};
 
 const EvaluationConfirmTableView = ({ table }: { table: EvaluationConfirmTable }) => {
   const confirmRowStyle: React.CSSProperties = {

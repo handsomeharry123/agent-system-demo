@@ -1,0 +1,14 @@
+.medical-assistant-collapse{position:fixed;z-index:1001;width:72px;padding:3px 8px;border:1px solid #d6e6ff;border-radius:12px;background:#fff;color:#597598;font-size:12px;cursor:pointer}
+.medical-assistant-docked{position:fixed;right:0;bottom:48px;width:56px;height:84px;padding:0;border:0;background:transparent;z-index:1001;cursor:pointer;overflow:hidden;border-radius:28px 0 0 20px;filter:drop-shadow(-3px 2px 6px #1677ff26)}
+.medical-assistant-peek{position:absolute;left:4px;top:0;width:76px;height:76px;overflow:hidden;transform:rotate(-16deg)}
+.medical-assistant-docked .agent-robot-breathe{animation:none!important}
+.medical-assistant-docked:focus-visible,.medical-assistant-collapse:focus-visible{outline:3px solid #1677ff;outline-offset:-3px}
+.medical-assistant-docked .agent-robot-ground-shadow{opacity:.09;filter:blur(2px);transform:translateY(-1px) scaleX(.85);transform-origin:48px 90px}
+.medical-assistant-expand{position:fixed;right:0;bottom:18px;z-index:1001;height:28px;padding:0 10px;border:1px solid #1677ff;border-right:0;border-radius:16px 0 0 16px;background:#1677ff;color:#fff;font-size:12px;cursor:pointer;box-shadow:0 2px 8px #1677ff26}.medical-assistant-expand:hover{background:#4096ff}.medical-assistant-expand:focus-visible{outline:3px solid #91caff;outline-offset:2px}
+.medical-assistant-docked{touch-action:none;user-select:none;cursor:pointer}
+.medical-assistant-docked,.medical-assistant-expand{transform:scale(.5);transform-origin:top right}
+.medical-assistant-expand{width:32px;padding:0;font-size:24px;line-height:24px;text-align:center}
+.medical-assistant-collapse{width:28px;height:28px;padding:0;border-radius:50%;font-size:24px;line-height:24px;text-align:center;box-shadow:0 2px 8px #1677ff14}
+.medical-assistant-expand{transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.medical-assistant-expand:hover,.medical-assistant-expand:focus-visible{transform:scale(.85);background:#0958d9;box-shadow:0 3px 12px #1677ff40}
+@media(prefers-reduced-motion:reduce){.medical-assistant-expand{transition:none}}

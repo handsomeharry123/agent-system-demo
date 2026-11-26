@@ -668,13 +668,13 @@ const NodeRenderer: React.FC<{
     return (
       <Row gutter={12} style={{ marginBottom: 12 }}>
         {node.kpis.map((k, idx) => (
-          <Col key={`${k.label}-${idx}`} span={Math.floor(24 / node.kpis!.length)}>
+          <Col key={`${k.label}-${idx}`} span={Math.floor(24 / node.kpis!.length)} style={{ display: 'flex' }}>
             <Card
               size="small"
-              style={{ background: '#FAFAFA', textAlign: 'center', border: '1px solid #F0F0F0' }}
-              bodyStyle={{ padding: 14 }}
+              style={{ background: '#FAFAFA', textAlign: 'center', border: '1px solid #F0F0F0', width: '100%', display: 'flex', flexDirection: 'column' }}
+              bodyStyle={{ padding: 14, flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}
             >
-              <div style={{ fontSize: 11, color: '#8C8C8C' }}>
+              <div style={{ fontSize: 11, color: '#8C8C8C', height: 36, lineHeight: '18px', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <EditableText
                   editable={editable}
                   value={k.label}
@@ -691,12 +691,15 @@ const NodeRenderer: React.FC<{
                   fontSize: 24,
                   fontWeight: 700,
                   color: k.color || '#1677FF',
-                  marginTop: 4,
+                  marginTop: 8,
+                  height: 40,
+                  lineHeight: '40px',
+                  whiteSpace: 'nowrap',
                   display: 'flex',
                   justifyContent: 'center',
                   alignItems: 'baseline',
                   gap: 4,
-                  flexWrap: 'wrap',
+                  flexWrap: 'nowrap',
                 }}
               >
                 <EditableText
@@ -1223,9 +1226,6 @@ const ReportV34: React.FC = () => {
               )}
             </Space>
           }
-          subTitle={`统计周期:2026-01-01 至 2026-06-30 · 统计范围:${
-            isPlatformReport ? '全院全部智能体' : `${deptName}本科室智能体`
-          } · 共 ${stats.modules} 个模块`}
           extra={
             <Space>
               <Tooltip title={editing ? '完成编辑并回到预览' : '切换为编辑模式'}>

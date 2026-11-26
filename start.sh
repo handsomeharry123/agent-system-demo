@@ -6,23 +6,20 @@ cd "$(dirname "$0")"
 
 PID_FILE=/tmp/agent-system-demo-vite.pid
 LOG_FILE=/tmp/agent-system-demo-vite.log
-PORT=3001
+PORT=3002
 
-# 只有返回本项目的页面，才能认定服务已经启动。
-# 不覆盖其他占用端口的服务（例如 Docker 转发的 BISHENG）。
-while lsof -iTCP:"$PORT" -sTCP:LISTEN -P -n >/dev/null 2>&1; do
+# 固定使用 3002；不覆盖其他服务。
+if lsof -iTCP:"$PORT" -sTCP:LISTEN -P -n >/dev/null 2>&1; then
   if curl -fsS "http://localhost:$PORT/" 2>/dev/null | grep -q '<title>医疗智能体管理平台</title>'; then
     echo "✓ 项目已在 http://localhost:$PORT/ 运行"
     exit 0
   fi
-  PORT=$((PORT + 1))
-done
-if [ "$PORT" -ne 3001 ]; then
-  echo "3001 已被其他服务占用，改用 $PORT"
+  echo "✗ $PORT 已被其他服务占用，请释放端口后重试"
+  exit 1
 fi
 
 # 用 nohup + & 启动，完全脱离当前 shell
-# --no-clear-screen: 不清屏，--port 3001 --host 监听所有网卡
+# --no-clear-screen: 不清屏，--port 3002 --host 监听所有网卡
 nohup npm run dev -- --port "$PORT" > "$LOG_FILE" 2>&1 &
 VITE_PID=$!
 echo "$VITE_PID" > "$PID_FILE"
@@ -44,6 +41,6 @@ for i in $(seq 1 15); do
 done
 
 echo
-echo "✗ 15s 内未监听到 3001，输出最近日志："
+echo "✗ 15s 内未监听到 3002，输出最近日志："
 tail -50 "$LOG_FILE"
 exit 1
