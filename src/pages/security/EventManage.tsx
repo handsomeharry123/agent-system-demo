@@ -7,8 +7,7 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Button,
   Space,
   Tag,
@@ -21,10 +20,9 @@ import {
   Form,
   message,
   Tabs,
-  Table,
   Badge,
-  Tooltip,
-} from 'antd';
+  Tooltip } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   EyeOutlined,
   CheckCircleOutlined,

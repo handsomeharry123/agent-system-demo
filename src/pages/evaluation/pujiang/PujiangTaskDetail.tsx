@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { DownloadOutlined, EyeOutlined } from '@ant-design/icons';
-import { Button, Card, Descriptions, Dropdown, Empty, Modal, Space, Table, Tag, Typography } from 'antd';
+import { Button, Card, Descriptions, Dropdown, Empty, Modal, Space, Tag, Typography } from 'antd';
+import Table from '../../../components/PlatformTable';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip as ChartTooltip, XAxis, YAxis } from 'recharts';
 import PageHeader from '../../../components/PageHeader';

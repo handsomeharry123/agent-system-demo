@@ -7,12 +7,10 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Input,
   Select,
   Slider,
-  Table,
   Tag,
   Typography,
   Button,
@@ -21,8 +19,8 @@ import {
   Empty,
   message,
   Row,
-  Col,
-} from 'antd';
+  Col } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   ArrowLeftOutlined,
   DownloadOutlined,

@@ -4,22 +4,20 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Form,
   Input,
   Select,
   Switch,
   Button,
   Space,
-  Table,
   Tag,
   Typography,
   Alert,
   Modal,
   message,
-  Divider,
-} from 'antd';
+  Divider } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   ArrowLeftOutlined,
   SaveOutlined,

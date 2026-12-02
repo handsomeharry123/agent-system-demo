@@ -13,9 +13,7 @@
  *   - 顶部筛选条:按科室 / 风险 / 告警筛选
  */
 import React, { useMemo, useState } from 'react';
-import {
-  Card,
-  Table,
+import { Card,
   Tag,
   Space,
   Input,
@@ -25,8 +23,8 @@ import {
   Tooltip,
   Empty,
   Segmented,
-  Alert,
-} from 'antd';
+  Alert } from 'antd';
+import Table from '../../../components/PlatformTable';
 import {
   SearchOutlined,
   EyeOutlined,
@@ -50,7 +48,7 @@ interface ListRow {
   department: string;
   diagnosisPhase: string;
   runtimeStatus: '在线' | '离线' | '异常' | '更新';
-  riskLevel: '高度关注' | '中度关注' | '一般关注';
+  riskLevel: '高风险' | '中风险' | '低风险';
   evalStage: '评测完成' | '评测中' | '待评测' | '退回修改';
   sourceType: string;
   alarmCount: number;
@@ -59,21 +57,21 @@ interface ListRow {
 }
 
 const ROWS: ListRow[] = [
-  { id: 'lung-ai-001', idCode: 'IMG-0023', name: '肺结节智能筛查系统', department: '影像科', diagnosisPhase: '辅助诊断', runtimeStatus: '在线', riskLevel: '高度关注', evalStage: '评测完成', sourceType: '第三方', alarmCount: 2, faultCount: 1, lastUpdate: '06-29 14:22' },
-  { id: 'ecg-ai', idCode: 'CIN-0008', name: '心电智能分析系统', department: '心内科', diagnosisPhase: '辅助诊断', runtimeStatus: '在线', riskLevel: '中度关注', evalStage: '评测完成', sourceType: '自研', alarmCount: 0, faultCount: 0, lastUpdate: '06-29 13:50' },
-  { id: 'cta-ai', idCode: 'CIN-0011', name: '冠脉CTA评估助手', department: '心内科', diagnosisPhase: '辅助诊断', runtimeStatus: '异常', riskLevel: '高度关注', evalStage: '评测完成', sourceType: '第三方', alarmCount: 3, faultCount: 1, lastUpdate: '06-29 12:10' },
-  { id: 'med-audit', idCode: 'PHA-0005', name: '智能用药审核', department: '药剂科', diagnosisPhase: '辅助诊断', runtimeStatus: '在线', riskLevel: '中度关注', evalStage: '评测完成', sourceType: '自研', alarmCount: 0, faultCount: 0, lastUpdate: '06-29 09:18' },
-  { id: 'triage', idCode: 'EME-0014', name: '智能导诊助手 v2.1', department: '急诊科', diagnosisPhase: '导诊分诊', runtimeStatus: '在线', riskLevel: '一般关注', evalStage: '评测完成', sourceType: '第三方', alarmCount: 2, faultCount: 0, lastUpdate: '06-29 11:42' },
-  { id: 'pretriage', idCode: 'CIN-0009', name: '智能预问诊', department: '心内科', diagnosisPhase: '预问诊', runtimeStatus: '在线', riskLevel: '一般关注', evalStage: '评测中', sourceType: '自研', alarmCount: 0, faultCount: 0, lastUpdate: '06-29 14:00' },
-  { id: 'emr-gen', idCode: 'END-0006', name: '病历生成助手', department: '内分泌科', diagnosisPhase: '辅助诊断', runtimeStatus: '异常', riskLevel: '中度关注', evalStage: '评测完成', sourceType: '合作研发', alarmCount: 1, faultCount: 1, lastUpdate: '06-29 08:32' },
-  { id: 'imagx', idCode: 'IMG-0019', name: '影像AI辅助诊断系统', department: '影像科', diagnosisPhase: '辅助诊断', runtimeStatus: '离线', riskLevel: '高度关注', evalStage: '评测完成', sourceType: '第三方', alarmCount: 5, faultCount: 2, lastUpdate: '06-29 06:14' },
-  { id: 'icu-monitor', idCode: 'ICU-0002', name: '重症医学监测助手', department: '重症医学科', diagnosisPhase: '辅助治疗', runtimeStatus: '在线', riskLevel: '高度关注', evalStage: '评测完成', sourceType: '自研', alarmCount: 0, faultCount: 0, lastUpdate: '06-29 13:55' },
-  { id: 'pft-ai', idCode: 'GER-0007', name: '老年医学评估系统', department: '老年医学科', diagnosisPhase: '辅助诊断', runtimeStatus: '在线', riskLevel: '中度关注', evalStage: '待评测', sourceType: '第三方', alarmCount: 0, faultCount: 0, lastUpdate: '06-29 12:30' },
-  { id: 'rheum-ai', idCode: 'RHE-0003', name: '风湿免疫辅助分析', department: '风湿免疫科', diagnosisPhase: '辅助诊断', runtimeStatus: '更新', riskLevel: '一般关注', evalStage: '退回修改', sourceType: '第三方', alarmCount: 1, faultCount: 0, lastUpdate: '06-29 10:18' },
-  { id: 'lis-ai', idCode: 'LAB-0004', name: '检验报告智能解读', department: '检验科', diagnosisPhase: '辅助检查', runtimeStatus: '在线', riskLevel: '中度关注', evalStage: '评测完成', sourceType: '自研', alarmCount: 0, faultCount: 0, lastUpdate: '06-29 14:08' },
+  { id: 'lung-ai-001', idCode: 'IMG-0023', name: '肺结节智能筛查系统', department: '影像科', diagnosisPhase: '辅助诊断', runtimeStatus: '在线', riskLevel: '高风险', evalStage: '评测完成', sourceType: '第三方', alarmCount: 2, faultCount: 1, lastUpdate: '06-29 14:22' },
+  { id: 'ecg-ai', idCode: 'CIN-0008', name: '心电智能分析系统', department: '心内科', diagnosisPhase: '辅助诊断', runtimeStatus: '在线', riskLevel: '中风险', evalStage: '评测完成', sourceType: '自研', alarmCount: 0, faultCount: 0, lastUpdate: '06-29 13:50' },
+  { id: 'cta-ai', idCode: 'CIN-0011', name: '冠脉CTA评估助手', department: '心内科', diagnosisPhase: '辅助诊断', runtimeStatus: '异常', riskLevel: '高风险', evalStage: '评测完成', sourceType: '第三方', alarmCount: 3, faultCount: 1, lastUpdate: '06-29 12:10' },
+  { id: 'med-audit', idCode: 'PHA-0005', name: '智能用药审核', department: '药剂科', diagnosisPhase: '辅助诊断', runtimeStatus: '在线', riskLevel: '中风险', evalStage: '评测完成', sourceType: '自研', alarmCount: 0, faultCount: 0, lastUpdate: '06-29 09:18' },
+  { id: 'triage', idCode: 'EME-0014', name: '智能导诊助手 v2.1', department: '急诊科', diagnosisPhase: '导诊分诊', runtimeStatus: '在线', riskLevel: '低风险', evalStage: '评测完成', sourceType: '第三方', alarmCount: 2, faultCount: 0, lastUpdate: '06-29 11:42' },
+  { id: 'pretriage', idCode: 'CIN-0009', name: '智能预问诊', department: '心内科', diagnosisPhase: '预问诊', runtimeStatus: '在线', riskLevel: '低风险', evalStage: '评测中', sourceType: '自研', alarmCount: 0, faultCount: 0, lastUpdate: '06-29 14:00' },
+  { id: 'emr-gen', idCode: 'END-0006', name: '病历生成助手', department: '内分泌科', diagnosisPhase: '辅助诊断', runtimeStatus: '异常', riskLevel: '中风险', evalStage: '评测完成', sourceType: '合作研发', alarmCount: 1, faultCount: 1, lastUpdate: '06-29 08:32' },
+  { id: 'imagx', idCode: 'IMG-0019', name: '影像AI辅助诊断系统', department: '影像科', diagnosisPhase: '辅助诊断', runtimeStatus: '离线', riskLevel: '高风险', evalStage: '评测完成', sourceType: '第三方', alarmCount: 5, faultCount: 2, lastUpdate: '06-29 06:14' },
+  { id: 'icu-monitor', idCode: 'ICU-0002', name: '重症医学监测助手', department: '重症医学科', diagnosisPhase: '辅助治疗', runtimeStatus: '在线', riskLevel: '高风险', evalStage: '评测完成', sourceType: '自研', alarmCount: 0, faultCount: 0, lastUpdate: '06-29 13:55' },
+  { id: 'pft-ai', idCode: 'GER-0007', name: '老年医学评估系统', department: '老年医学科', diagnosisPhase: '辅助诊断', runtimeStatus: '在线', riskLevel: '中风险', evalStage: '待评测', sourceType: '第三方', alarmCount: 0, faultCount: 0, lastUpdate: '06-29 12:30' },
+  { id: 'rheum-ai', idCode: 'RHE-0003', name: '风湿免疫辅助分析', department: '风湿免疫科', diagnosisPhase: '辅助诊断', runtimeStatus: '更新', riskLevel: '低风险', evalStage: '退回修改', sourceType: '第三方', alarmCount: 1, faultCount: 0, lastUpdate: '06-29 10:18' },
+  { id: 'lis-ai', idCode: 'LAB-0004', name: '检验报告智能解读', department: '检验科', diagnosisPhase: '辅助检查', runtimeStatus: '在线', riskLevel: '中风险', evalStage: '评测完成', sourceType: '自研', alarmCount: 0, faultCount: 0, lastUpdate: '06-29 14:08' },
 ];
 
-const RISK_COLOR: Record<string, string> = { 高度关注: 'red', 中度关注: 'orange', 一般关注: 'default' };
+const RISK_COLOR: Record<string, string> = { 高风险: 'red', 中风险: 'gold', 低风险: 'green' };
 const STAGE_COLOR: Record<string, string> = { 评测完成: 'green', 评测中: 'blue', 待评测: 'gold', 退回修改: 'red' };
 const STATUS_COLOR: Record<string, string> = { 在线: 'green', 离线: 'default', 异常: 'red', 更新: 'blue' };
 
@@ -260,9 +258,9 @@ const AgentListV32: React.FC = () => {
             allowClear
             style={{ width: 160 }}
             options={[
-              { label: '高度关注', value: '高度关注' },
-              { label: '中度关注', value: '中度关注' },
-              { label: '一般关注', value: '一般关注' },
+              { label: '高风险', value: '高风险' },
+              { label: '中风险', value: '中风险' },
+              { label: '低风险', value: '低风险' },
             ]}
           />
           <Segmented

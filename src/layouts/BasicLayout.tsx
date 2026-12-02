@@ -365,7 +365,7 @@ const BasicLayout = () => {
 
   return (
     <ProLayout
-      title="医疗智能体管理平台"
+      title="医疗智能体运行态势感知平台"
       logo="/logo.svg"
       location={location}
       navTheme={isTech ? 'realDark' : 'light'}

@@ -2,11 +2,10 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ProColumns, ProTable } from '@ant-design/pro-components';
 import type { TablePaginationConfig } from 'antd';
-import {
-  Card, Button, Space, Tag, Typography, Drawer, Descriptions,
-  Timeline, message, Modal, Form, Select, Input, Table, Collapse,
-  Empty, Dropdown, theme, Popconfirm, Alert, Divider, Badge, DatePicker
-} from 'antd';
+import { Card, Button, Space, Tag, Typography, Drawer, Descriptions,
+  Timeline, message, Modal, Form, Select, Input, Collapse,
+  Empty, Dropdown, theme, Popconfirm, Alert, Divider, Badge, DatePicker } from 'antd';
+import Table from '../../components/PlatformTable';
 import type { MenuProps } from 'antd';
 import {
   PlusOutlined, PlayCircleOutlined, PauseCircleOutlined,

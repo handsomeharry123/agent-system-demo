@@ -306,6 +306,8 @@ export interface AlertRuleV18 {
   alertConsecutiveCycles?: number;
   /** 告警命中后的通知内容模板 */
   notificationContent?: string;
+  /** 告警通知方式，站内信必选 */
+  notificationMethods?: string[];
   /** 触发条件（结构化 + 可折叠） */
   triggerCondition: TriggerCondition;
   /** 多级触发条件列表 */

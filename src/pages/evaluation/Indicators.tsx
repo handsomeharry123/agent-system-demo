@@ -8,19 +8,17 @@
 // =============================================================================
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Button,
   Tag,
   Typography,
-  Table,
   Space,
   Modal,
   Row,
   Col,
   Alert,
-  Tooltip,
-} from 'antd';
+  Tooltip } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   ExperimentOutlined,
   WarningOutlined,
@@ -183,7 +181,7 @@ const Indicators = () => {
       key: 'mid',
       width: 160,
       align: 'center',
-      render: (_, record) => renderRiskCell(_, record, '中等风险'),
+      render: (_, record) => renderRiskCell(_, record, '中风险'),
     },
     {
       title: renderRiskHeader('低风险', RISK_LEVEL_GENERAL_DESC.low),
@@ -198,7 +196,6 @@ const Indicators = () => {
     <div style={{ padding: 24, background: '#F5F5F5', minHeight: '100%' }}>
       <PageHeader
         title="指标列表"
-        subTitle="依据团体标准《智能体安全评测规范》的指标体系"
         showBack
         onBack={() => navigate(-1)}
         extra={[
@@ -325,12 +322,12 @@ const Indicators = () => {
                 <Col span={8}>
                   <Card size="small" style={{ height: '100%' }} bodyStyle={{ padding: 12 }}>
                     <Space direction="vertical" size={4} style={{ width: '100%' }}>
-                      <Tag color="orange" style={{ fontSize: 13, padding: '2px 8px' }}>中等风险</Tag>
+                      <Tag color="gold" style={{ fontSize: 13, padding: '2px 8px' }}>中风险</Tag>
                       <Text style={{ fontSize: 12 }}>
                         同时满足：
                         <br />① 无任一维度为高风险；
                         <br />② 未触发评测红线；
-                        <br />③ 至少一个维度为中等风险。
+                        <br />③ 至少一个维度为中风险。
                       </Text>
                     </Space>
                   </Card>

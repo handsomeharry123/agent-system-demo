@@ -81,9 +81,9 @@ type OverviewTimeRange = 'today' | '7d' | '30d' | '90d' | '365d' | 'all' | 'cust
 
 // ============== 视觉规范（V1.5 §1.1）==============
 const RISK_COLOR_MAP: Record<string, string> = {
-  高度关注: '#FF4D4F',
-  中度关注: '#FA8C16',
-  一般关注: '#8C8C8C',
+  高风险: '#FF4D4F',
+  中风险: '#FAAD14',
+  低风险: '#8C8C8C',
   待分级: '#D9D9D9',
   待复核: '#FAAD14',
 };
@@ -136,18 +136,15 @@ const Overview = () => {
   const [briefingFreq, setBriefingFreq] = useState<'weekly' | 'monthly'>('weekly');
   const [pushDays, setPushDays] = useState<number[]>([1, 2, 3, 4, 5]);
   const [monthlyPushDay, setMonthlyPushDay] = useState(1);
-  const [emailEnabled, setEmailEnabled] = useState(false);
-  const [contactName, setContactName] = useState(authUser?.name ?? user.name);
-  const [contactEmail, setContactEmail] = useState(authUser?.email ?? '');
+  const [emailEnabled, setEmailEnabled] = useState(true);
+  const [phoneEnabled, setPhoneEnabled] = useState(true);
+  const [smsEnabled, setSmsEnabled] = useState(true);
   const [selectedReportIds, setSelectedReportIds] = useState<Array<string | number>>([]);
 
   // 历史报告 mock：抽屉打开时取数
   const subscriptionHistory = useMemo(() => getSubscriptionHistoryReports(), []);
-  const emailValid = /^\S+@\S+\.\S+$/.test(contactEmail.trim());
   const needsWeekday = briefingFreq === 'weekly';
-  const subscriptionValid =
-    (!needsWeekday || pushDays.length > 0) &&
-    (!emailEnabled || (contactName.trim().length > 0 && emailValid));
+  const subscriptionValid = !needsWeekday || pushDays.length > 0;
 
   const handleGenerateReport = () => {
     const params = new URLSearchParams({ range: timeRange });
@@ -739,7 +736,7 @@ const Overview = () => {
   );
 
   // ===== 10. 风险分级（单饼图，V1.5 简化规范：高度/中度/一般 三色）=====
-  //   - hover tooltip 显示「高度关注（初步判定）:X 个 / 高度关注（复核判定）:Y 个」分布
+  //   - hover tooltip 显示「高风险（初步判定）:X 个 / 高风险（复核判定）:Y 个」分布
   //   - 点击扇形下钻「智能体台账列表」并筛选该等级
   const riskTotal = riskDist.summary.reduce((s, x) => s + x.total, 0);
   const riskPieData = riskDist.summary
@@ -760,7 +757,7 @@ const Overview = () => {
     label: false,
     tooltip: {
       formatter: (datum: any) => {
-        // 悬停「高度关注」显示 初步/复核 分布；中度/一般 同理
+        // 悬停「高风险」显示 初步/复核 分布；中度/一般 同理
         const row = riskDist.summary.find((s) => s.level === datum?.name);
         if (!row) return { name: datum?.name ?? '', value: '0 个' };
         return {
@@ -1442,7 +1439,7 @@ const Overview = () => {
             title={
               <Space size={8} align="center">
                 <span style={{ fontSize: 14, fontWeight: 600 }}>智能体风险分级情况</span>
-                <Tooltip title="按「高度关注 / 中度关注 / 一般关注」绘制饼图；hover 显示「初步判定 / 复核判定」分布；点击扇形下钻「智能体台账列表」并筛选该等级。">
+                <Tooltip title="按「高风险 / 中风险 / 低风险」绘制饼图；hover 显示「初步判定 / 复核判定」分布；点击扇形下钻「智能体台账列表」并筛选该等级。">
                   <InfoCircleOutlined style={{ fontSize: 12, color: '#BFBFBF' }} />
                 </Tooltip>
               </Space>
@@ -1720,27 +1717,14 @@ const Overview = () => {
                       <Checkbox checked={emailEnabled} onChange={(e) => setEmailEnabled(e.target.checked)}>
                         邮箱
                       </Checkbox>
+                      <Checkbox checked={phoneEnabled} onChange={(e) => setPhoneEnabled(e.target.checked)}>
+                        电话
+                      </Checkbox>
+                      <Checkbox checked={smsEnabled} onChange={(e) => setSmsEnabled(e.target.checked)}>
+                        短信
+                      </Checkbox>
                     </div>
-                    {emailEnabled && (
-                      <Space direction="vertical" size={10} style={{ width: '100%', marginTop: 12 }}>
-                        <Input
-                          addonBefore="联系人名称"
-                          value={contactName}
-                          onChange={(e) => setContactName(e.target.value)}
-                          placeholder="请输入联系人名称"
-                        />
-                        <Input
-                          addonBefore="邮箱地址"
-                          value={contactEmail}
-                          onChange={(e) => setContactEmail(e.target.value)}
-                          status={contactEmail.length > 0 && !emailValid ? 'error' : undefined}
-                          placeholder="请输入邮箱地址"
-                        />
-                        {contactEmail.length > 0 && !emailValid && (
-                          <Text type="danger" style={{ fontSize: 12 }}>请输入正确的邮箱地址</Text>
-                        )}
-                      </Space>
-                    )}
+
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'center', marginTop: 8 }}>
@@ -1766,7 +1750,7 @@ const Overview = () => {
                         if (briefingFreq === 'monthly') {
                           parts.push(`每月${monthlyPushDay}日`);
                         }
-                        const channels = emailEnabled ? `站内信 + 邮箱（${contactEmail.trim()}）` : '站内信';
+                        const channels = ['站内信', emailEnabled && '邮箱', phoneEnabled && '电话', smsEnabled && '短信'].filter(Boolean).join(' + ');
                         message.success(
                           `设置已保存: ${parts.join(' + ')} · ${channels} · ${isPlatformAdmin ? '全院' : '本科室'}`,
                         );

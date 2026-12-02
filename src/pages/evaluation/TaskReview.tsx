@@ -6,10 +6,9 @@
 //   · 3.4.4 历次评测结果详情：① 表格 ② 折线图
 //   · 3.4.5 审核结论：审核通过 / 退回修改 + 具体说明（500 字以内）
 // =============================================================================
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Button,
   Space,
   Tag,
@@ -20,14 +19,13 @@ import {
   Row,
   Col,
   Statistic,
-  Table,
   Result,
   Alert,
   Modal,
   message,
   Form,
-  Divider,
-} from 'antd';
+  Divider } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   ArrowLeftOutlined,
   CheckCircleOutlined,
@@ -80,6 +78,21 @@ const TaskReview = () => {
   const [conclusion, setConclusion] = useState<'审核通过' | '退回修改' | undefined>();
   const [comment, setComment] = useState<string>('');
   const [submitting, setSubmitting] = useState(false);
+
+  // 本地演示依据结构化评测报告生成建议；人工编辑后不再覆盖。
+  const preReview = report ? {
+    passed: report.conclusion === '准入' && !report.redLineTriggered,
+    reason: (`评测结论为“${report.conclusion}”，整体风险为${report.overallRisk}。${report.redLineTriggered ? '已触发评测红线，建议整改后重新评测。' : '未触发评测红线。'}${report.detailDesc}`
+      + (report.conclusion === '准入' && !report.redLineTriggered ? '建议审核通过。' : '建议不通过，请针对上述问题完成整改后重新提交评测。')).slice(0, 500),
+  } : {
+    passed: false,
+    reason: '当前任务缺少完整评测报告，无法核验各维度评测结果及红线触发情况，暂不满足审核通过条件。请补齐评测报告后重新提交审核。',
+  };
+
+  useEffect(() => {
+    setConclusion(preReview ? (preReview.passed ? '审核通过' : '退回修改') : undefined);
+    setComment(preReview?.reason || '');
+  }, [id, report]);
 
   if (!task) {
     return (
@@ -427,13 +440,14 @@ const TaskReview = () => {
           <Space>
             <AuditOutlined />
             <Text strong>3.4.5 审核结论与说明</Text>
+            <Tag color="blue">医小管 · AI 预审</Tag>
           </Space>
         }
         style={{ marginTop: 16 }}
       >
         <Form form={form} layout="vertical">
           <Form.Item
-            label="审核结论"
+            label="AI 预审结论"
             required
             rules={[{ required: true, message: '请选择审核结论' }]}
           >
@@ -444,10 +458,10 @@ const TaskReview = () => {
               buttonStyle="solid"
             >
               <Radio.Button value="审核通过">
-                <CheckCircleOutlined style={{ color: '#52C41A' }} /> 审核通过
+                <CheckCircleOutlined /> 通过
               </Radio.Button>
               <Radio.Button value="退回修改">
-                <CloseCircleOutlined style={{ color: '#FF4D4F' }} /> 退回修改
+                <CloseCircleOutlined /> 不通过（退回修改）
               </Radio.Button>
             </Radio.Group>
           </Form.Item>
@@ -462,23 +476,16 @@ const TaskReview = () => {
           )}
 
           <Form.Item
-            label={
-              <Space>
-                具体说明
-                <Text type="secondary" style={{ fontSize: 12 }}>
-                  {comment.length}/500
-                </Text>
-              </Space>
-            }
+            label="预审理由"
             required={conclusion === '退回修改'}
             extra={
               conclusion === '审核通过'
-                ? '选填；选「退回修改」时必填，将同步至用户端「退回原因说明 / 具体说明」字段'
-                : '必填'
+                ? '医小管已自动填写，可修改后确认提交'
+                : '医小管已自动填写，可修改；提交后将作为退回原因'
             }
           >
             <TextArea
-              rows={4}
+              rows={5}
               maxLength={500}
               showCount
               value={comment}
@@ -504,7 +511,7 @@ const TaskReview = () => {
           >
             返回
           </Button>
-          <Button type="primary" onClick={handleSubmit} loading={submitting} disabled={!conclusion}>
+          <Button type="primary" onClick={handleSubmit} loading={submitting} disabled={!conclusion || (conclusion === '退回修改' && !comment.trim())}>
             提交审核结论
           </Button>
         </Space>

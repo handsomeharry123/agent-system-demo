@@ -1,11 +1,9 @@
 import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Tag,
   Space,
   Button,
-  Table,
   Typography,
   Empty,
   Row,
@@ -16,8 +14,8 @@ import {
   DatePicker,
   Select,
   message,
-  Popconfirm,
-} from 'antd';
+  Popconfirm } from 'antd';
+import Table from '../../../components/PlatformTable';
 import {
   PlusOutlined,
   DeleteOutlined,

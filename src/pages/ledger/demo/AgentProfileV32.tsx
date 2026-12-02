@@ -83,7 +83,7 @@ const MOCK_AGENT = {
   vendor: '联影智能医疗科技有限公司',
   techContact: '张明',
   techContactPhone: '13901234567',
-  riskLevel: '高度关注' as const,
+  riskLevel: '高风险' as const,
   runtimeStatus: '在线' as const,
   accessType: 'API' as const,
   apiKey: 'sk-xxxxxxxxxxxxxxxxx(已脱敏)',

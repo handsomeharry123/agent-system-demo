@@ -7,14 +7,12 @@
 // =============================================================================
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Button,
   Space,
   Typography,
   Descriptions,
   Tag,
-  Table,
   Form,
   Input,
   Select,
@@ -24,8 +22,8 @@ import {
   Result,
   Modal,
   Drawer,
-  Dropdown,
-} from 'antd';
+  Dropdown } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   EditOutlined,
   SaveOutlined,

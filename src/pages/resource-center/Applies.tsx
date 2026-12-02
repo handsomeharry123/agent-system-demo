@@ -29,10 +29,8 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Tabs,
-  Table,
   Tag,
   Button,
   Space,
@@ -43,8 +41,8 @@ import {
   Empty,
   Select,
   Typography,
-  Dropdown,
-} from 'antd';
+  Dropdown } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   PlusOutlined,
   EditOutlined,

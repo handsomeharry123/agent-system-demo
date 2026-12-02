@@ -1,4 +1,5 @@
-import { Button, Card, Descriptions, Empty, Space, Table, Tag, Tooltip } from 'antd';
+import { Button, Card, Descriptions, Empty, Space, Tag, Tooltip } from 'antd';
+import Table from '../../components/PlatformTable';
 import { ExperimentOutlined } from '@ant-design/icons';
 import type { ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';

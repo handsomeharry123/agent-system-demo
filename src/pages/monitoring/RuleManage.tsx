@@ -64,7 +64,10 @@ const RuleManage = () => {
   const { pushWelcomeGreeting, consumeWelcome } = useSmartDraft();
   const [rules] = useState<AlertRuleV18[]>(mockAlertRulesV18);
   const [keyword, setKeyword] = useState('');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [activeTab, setActiveTab] = useState<TabKey>('all');
+  useEffect(() => { setPage(1); }, [keyword, activeTab]);
 
   // 按 Tab 过滤
   const tabFilteredRules = useMemo(() => {
@@ -129,6 +132,12 @@ const RuleManage = () => {
   };
 
   const columns: ProColumns<AlertRuleV18>[] = [
+    {
+      title: '序号', key: '__platform_sequence', width: 72, align: 'center', fixed: 'left',
+      search: false, hideInSetting: true,
+      render: (_, _record, index) => (page - 1) * pageSize + index + 1,
+      onCell: () => ({ style: { fontVariantNumeric: 'tabular-nums', color: '#595959', whiteSpace: 'nowrap' } }),
+    },
     {
       title: '规则名称', dataIndex: 'name', key: 'name', width: 260, fixed: 'left', ellipsis: true,
       render: (_, r) => (
@@ -246,7 +255,9 @@ const RuleManage = () => {
           options={false}
           columns={columns} dataSource={filteredRules}
           pagination={{
-            defaultPageSize: 10, showSizeChanger: true, showQuickJumper: true,
+            current: page, pageSize,
+            onChange: (nextPage, nextSize) => { setPage(nextSize !== pageSize ? 1 : nextPage); setPageSize(nextSize); },
+            showSizeChanger: true, showQuickJumper: true,
             pageSizeOptions: ['10', '20', '50', '100'],
             showTotal: (total) => `共 ${total} 条`,
           }}
@@ -262,7 +273,7 @@ const RuleManage = () => {
               />
             ),
           }}
-          scroll={{ x: 1400 }}
+          scroll={{ x: 1472 }}
         />
       </Card>
     </div>

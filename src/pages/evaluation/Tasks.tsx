@@ -49,23 +49,21 @@
 // =============================================================================
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Button,
   Tabs,
   Input,
   Select,
   Space,
   Tag,
-  Table,
   Tooltip,
   Modal,
   message,
   Typography,
   Dropdown,
   Progress,
-  Segmented,
-} from 'antd';
+  Segmented } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   PlusOutlined,
   EyeOutlined,
@@ -102,7 +100,7 @@ import { enabledEvaluationPlatforms, evaluationName, specFor, type ThirdPartyPla
 const { Text } = Typography;
 
 // 评测标准固定值（V1.7 §一）
-const EVAL_STANDARD = '团体标准《智能体安全评测规范》';
+const EVAL_STANDARD = '《智能体安全评测规范》';
 
 type EvaluationModule = 'safety' | 'pujiang' | ThirdPartyPlatformKey;
 
@@ -124,7 +122,7 @@ const TABS: { key: TabKey; label: string }[] = [
 // 风险分级下拉选项
 const RISK_LEVEL_OPTIONS: { label: string; value: RiskLevel }[] = [
   { label: '低风险', value: '低风险' },
-  { label: '中等风险', value: '中等风险' },
+  { label: '中风险', value: '中风险' },
   { label: '高风险', value: '高风险' },
 ];
 

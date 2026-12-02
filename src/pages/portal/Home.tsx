@@ -92,7 +92,7 @@ const Home = () => {
         }}
       >
         <Title level={1} style={{ color: '#fff', fontSize: 48, marginBottom: 16 }}>
-          医疗智能体管理平台
+          医疗智能体运行态势感知平台
         </Title>
         <Paragraph
           style={{

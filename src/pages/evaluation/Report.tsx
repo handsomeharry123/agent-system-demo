@@ -9,8 +9,7 @@
 // =============================================================================
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Button,
   Space,
   Tag,
@@ -19,14 +18,13 @@ import {
   Row,
   Col,
   Statistic,
-  Table,
   Result,
   Modal,
   message,
   Alert,
   Divider,
-  Tooltip,
-} from 'antd';
+  Tooltip } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   ArrowLeftOutlined,
   AuditOutlined,

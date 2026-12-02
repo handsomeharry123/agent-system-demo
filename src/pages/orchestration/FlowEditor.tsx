@@ -1,11 +1,10 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import {
-  Card, Button, Space, Typography, Tag, message, Form, Input,
+import { Card, Button, Space, Typography, Tag, message, Form, Input,
   Select, Switch, Divider, Modal, Tooltip, Dropdown, Popconfirm,
-  Alert, theme, Drawer, InputNumber, Table, Collapse, Timeline,
-  Descriptions, Badge, Empty, Tabs, List
-} from 'antd';
+  Alert, theme, Drawer, InputNumber, Collapse, Timeline,
+  Descriptions, Badge, Empty, Tabs, List } from 'antd';
+import Table from '../../components/PlatformTable';
 import type { MenuProps } from 'antd';
 import {
   ArrowLeftOutlined, SaveOutlined, UndoOutlined, RedoOutlined,

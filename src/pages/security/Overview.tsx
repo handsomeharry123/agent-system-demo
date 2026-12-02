@@ -21,13 +21,11 @@
  */
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Row,
   Col,
   Typography,
   Tabs,
-  Table,
   Tag,
   Button,
   Space,
@@ -35,8 +33,8 @@ import {
   Tooltip,
   message,
   Timeline,
-  Empty,
-} from 'antd';
+  Empty } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   SafetyOutlined,
   GlobalOutlined,

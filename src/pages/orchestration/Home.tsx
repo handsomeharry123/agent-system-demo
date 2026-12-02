@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
-import { Card, Row, Col, Button, Space, Tag, Typography, Table, message, theme } from 'antd';
+import { Card, Row, Col, Button, Space, Tag, Typography, message, theme } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   PlusOutlined, ExperimentOutlined, NodeIndexOutlined,
   PlayCircleOutlined, MedicineBoxOutlined, FireOutlined,

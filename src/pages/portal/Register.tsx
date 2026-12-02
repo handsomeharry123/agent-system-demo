@@ -116,7 +116,7 @@ const Register = () => {
       >
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
           <Title level={2} style={{ marginBottom: 8 }}>用户注册</Title>
-          <Text type="secondary">加入医疗智能体管理平台</Text>
+          <Text type="secondary">加入医疗智能体运行态势感知平台</Text>
         </div>
 
         <Form

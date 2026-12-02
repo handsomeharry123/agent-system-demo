@@ -8,7 +8,8 @@
  */
 import { useEffect, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Button, Card, Descriptions, Dropdown, Empty, Space, Table, Tag, Typography, message } from 'antd';
+import { Button, Card, Descriptions, Dropdown, Empty, Space, Tag, Typography, message } from 'antd';
+import Table from '../../components/PlatformTable';
 import { DownloadOutlined, EditOutlined, FileTextOutlined, ThunderboltOutlined } from '@ant-design/icons';
 import PageHeader from '../../components/PageHeader';
 import { urgencyColorMap, matchAgents, buildMatchResult, type MatchItem } from './types';

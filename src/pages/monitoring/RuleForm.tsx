@@ -24,7 +24,7 @@ import { useEffect, useState, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   Card, Space, Button, Form, Row, Col, Input, Select, InputNumber, Typography,
-  message, Modal, Tag, Tooltip, Drawer, List, Empty, Segmented,
+  message, Modal, Tag, Tooltip, Drawer, List, Empty, Segmented, Checkbox,
 } from 'antd';
 import {
   ArrowLeftOutlined, CloudUploadOutlined,
@@ -49,6 +49,7 @@ const operatorOptions = [
 ];
 
 const ALL_AGENTS = 'all';
+const DEFAULT_NOTIFICATION_METHODS = ['站内信', '邮箱', '电话', '短信'];
 const DEFAULT_NOTIFICATION_CONTENT = `智能体【{agent_name}】在{time_window}内出现异常：
 告警等级：{alert_level}
 指标：{metric}
@@ -176,6 +177,12 @@ const RuleForm = () => {
   const isEditing = !!params.id;
   const { isAdmin } = useMonitoringGuard();
   const [form] = Form.useForm();
+  useEffect(() => {
+    // 初始化新增字段，也兼容开发热更新保留的表单状态。
+    if (form.getFieldValue('notificationMethods') == null) {
+      form.setFieldsValue({ notificationMethods: [...DEFAULT_NOTIFICATION_METHODS] });
+    }
+  }, [form]);
   const [selectedType, setSelectedType] = useState<AlertRuleType>('business');
   const [selectedContentId, setSelectedContentId] = useState<string | undefined>();
 
@@ -200,6 +207,7 @@ const RuleForm = () => {
           notificationIntervalMinutes: rule.notificationIntervalMinutes ?? 30,
           alertConsecutiveCycles: rule.alertConsecutiveCycles || 1,
           notificationContent: rule.notificationContent || DEFAULT_NOTIFICATION_CONTENT,
+          notificationMethods: Array.from(new Set(['站内信', ...(rule.notificationMethods ?? DEFAULT_NOTIFICATION_METHODS)])),
           conditions: (rule.triggerConditions?.length ? rule.triggerConditions : [rule.triggerCondition]).map((condition) => ({ ...defaultCondition, ...condition, unit: condition.thresholdUnit })),
         });
       }
@@ -354,6 +362,7 @@ const RuleForm = () => {
         notificationIntervalMinutes: values.notificationIntervalMinutes,
         alertConsecutiveCycles: values.alertConsecutiveCycles,
         notificationContent: values.notificationContent,
+        notificationMethods: Array.from(new Set(['站内信', ...(values.notificationMethods ?? DEFAULT_NOTIFICATION_METHODS)])),
         triggerCondition,
         triggerConditions,
         triggerAction: 'warn',
@@ -420,6 +429,7 @@ const RuleForm = () => {
             monitorTargets: [ALL_AGENTS], executionIntervalMinutes: 5,
             notificationIntervalMinutes: 30, alertConsecutiveCycles: 1,
             notificationContent: DEFAULT_NOTIFICATION_CONTENT,
+            notificationMethods: DEFAULT_NOTIFICATION_METHODS,
           }}
         >
             {/* ① 基本信息 */}
@@ -517,6 +527,11 @@ const RuleForm = () => {
             </Card>
 
             <Card id="sec-notification" bordered={false} style={{ marginBottom: 16 }} title="③ 监控与通知配置">
+              <Form.Item name="notificationMethods" label="通知方式" initialValue={DEFAULT_NOTIFICATION_METHODS} required>
+                <Checkbox.Group options={DEFAULT_NOTIFICATION_METHODS.map((method) => ({
+                  label: method, value: method, disabled: method === '站内信',
+                }))} />
+              </Form.Item>
               <Row gutter={[32, 0]} align="top" wrap>
                 <Col flex="0 0 300px">
                   <Form.Item name="executionIntervalMinutes" label={fieldLabelWithHelp('执行周期', '按固定时间间隔执行一次监控任务，支持 1～1440 分钟')} rules={[{ required: true, message: '请输入执行周期' }]}>

@@ -7,19 +7,17 @@
  */
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  Button,
+import { Button,
   Input,
   Modal,
   Form,
   Space,
   Switch,
-  Table,
   Tag,
   Tooltip,
   Typography,
-  message,
-} from 'antd';
+  message } from 'antd';
+import Table from '../../components/PlatformTable';
 import type { ColumnsType } from 'antd/es/table';
 import {
   PlusOutlined,

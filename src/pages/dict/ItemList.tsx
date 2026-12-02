@@ -8,8 +8,7 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import {
-  Button,
+import { Button,
   Card,
   Descriptions,
   Drawer,
@@ -19,13 +18,12 @@ import {
   Modal,
   Space,
   Switch,
-  Table,
   Tag,
   Tooltip,
   Typography,
   message,
-  Alert,
-} from 'antd';
+  Alert } from 'antd';
+import Table from '../../components/PlatformTable';
 import type { ColumnsType } from 'antd/es/table';
 import {
   PlusOutlined,

@@ -8,10 +8,8 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import {
-  Card,
+import { Card,
   Tabs,
-  Table,
   Button,
   Space,
   Input,
@@ -24,8 +22,8 @@ import {
   Drawer,
   Descriptions,
   Empty,
-  Flex,
-} from "antd";
+  Flex } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   PlusOutlined,
   EditOutlined,

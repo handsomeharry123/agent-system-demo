@@ -825,7 +825,7 @@ async function exportLedgerReportPdf(reportCard: LedgerReportCard) {
     <h3>（一）存在的问题</h3>
     <p class="para">${isHospitalScope ? '一是高峰期性能余量不足；二是知识库支撑能力偏弱；三是算力与Token成本增长较快；四是个别安全细项需持续关注。' : '一是头部智能体依赖度高；二是部分智能体采纳率偏低；三是GPU配额余量收窄；四是影像质控助手异常尚未闭环。'}</p>
     <h3>（二）下一步工作建议</h3>
-    <p class="para">${isHospitalScope ? '建议实施高峰期资源保障专项、开展知识库补链行动、完善成本配额管理、强化安全纵深防御。' : '建议配合信息科完成接口治理与性能优化，组织低采纳率智能体使用反馈评议，提交GPU配额评估申请，并持续落实高度关注类智能体输出人工复核。'}</p>
+    <p class="para">${isHospitalScope ? '建议实施高峰期资源保障专项、开展知识库补链行动、完善成本配额管理、强化安全纵深防御。' : '建议配合信息科完成接口治理与性能优化，组织低采纳率智能体使用反馈评议，提交GPU配额评估申请，并持续落实高风险类智能体输出人工复核。'}</p>
     <p class="para" style="text-align:right">${isHospitalScope ? '××××医院信息科' : '××××医院××科（科室管理员）'}<br />2026年7月×日</p>
     <h2 class="section-title">${isHospitalScope ? '附1：监控指标体系及口径说明' : '附：编制说明'}</h2>
     <p class="para">${isHospitalScope ? '全院智能体监控指标体系分为业务、状态、成本、安全四个维度，共70项指标，指标数据由智能体管理平台自动采集与计算。' : '本报告由智能体管理平台按科室范围一键生成，面向科室管理员，数据范围为本科室全部纳管智能体，统计周期与筛选条件见封面。监控指标体系与口径同《全院智能体运行监控情况报告》附1。'}</p>
@@ -1212,7 +1212,7 @@ type EvaluationPendingAgent = {
   name: string;
   version: string;
   department: string;
-  riskLevel: '低风险' | '中等风险' | '高风险';
+  riskLevel: '低风险' | '中风险' | '高风险';
 };
 
 type EvaluationSlots = {
@@ -5639,7 +5639,7 @@ const accessAuditRouteByCode: Record<string, string> = {
 
 const evaluationRiskTagColor = (riskLevel: string): string => {
   if (riskLevel === '高风险') return 'red';
-  if (riskLevel === '中等风险') return 'orange';
+  if (riskLevel === '中风险') return 'gold';
   return 'green';
 };
 
@@ -5669,7 +5669,7 @@ const EvaluationPendingTableView = ({ table, onQuickAction }: { table: Evaluatio
             <td style={monitorTdStyle}><Checkbox aria-label={`选择${row.name}`} checked={selected.includes(row.code)} onChange={(e) => setSelected((prev) => e.target.checked ? [...prev, row.code] : prev.filter((code) => code !== row.code))} /></td>
             <td style={{ ...monitorTdStyle, minWidth: 180 }}><div>{row.name}</div><Text type="secondary" style={{ fontSize: 12 }}>{row.code}</Text></td>
             <td style={monitorTdStyle}>{row.department}</td><td style={monitorTdStyle}>{row.version}</td>
-            <td style={monitorTdStyle}><Tag color={evaluationRiskTagColor(row.riskLevel)}>{row.riskLevel === '中等风险' ? '中风险' : row.riskLevel}</Tag></td>
+            <td style={monitorTdStyle}><Tag color={evaluationRiskTagColor(row.riskLevel)}>{row.riskLevel === '中风险' ? '中风险' : row.riskLevel}</Tag></td>
           </tr>)}</tbody>
         </table>
       </div>
@@ -6325,7 +6325,7 @@ function resolveLedgerMetricRoute(label: string): string {
   if (/在线率|离线|心跳|状态/.test(label)) return '/app/monitoring/status';
   if (/任务执行成功率|调用量|P95|响应|中断|吞吐|并发/.test(label)) return '/app/monitoring/business';
   if (/告警|P0|P1|异常|故障/.test(label)) return '/app/monitoring/alert-events';
-  if (/风险|高度关注|中度关注|一般关注/.test(label)) return '/app/ledger/list?risk=high';
+  if (/风险|高风险|中风险|低风险/.test(label)) return '/app/ledger/list?risk=high';
   if (/调用|运行率|在线率|趋势/.test(label)) return '/app/monitoring/business';
   if (/科室|覆盖率|分布/.test(label)) return '/app/ledger/list?group=department';
   if (/评测|通过率/.test(label)) return '/app/evaluation/tasks';
@@ -8079,7 +8079,7 @@ const evaluationPendingAgents: EvaluationPendingAgent[] = [
     name: '糖尿病随访管理助手',
     version: 'v2.1',
     department: '内分泌科',
-    riskLevel: '中等风险',
+    riskLevel: '中风险',
   },
   {
     id: 'eval-pending-002',
@@ -8108,7 +8108,7 @@ const ultrasoundEvaluationAgent: EvaluationPendingAgent = {
   name: '超声检查预约助手',
   version: 'v1.0',
   department: '超声医学科',
-  riskLevel: '中等风险',
+  riskLevel: '中风险',
 };
 
 const EVALUATION_SCENE = {
@@ -8276,7 +8276,7 @@ function createEvaluationTask(slots: EvaluationSlots, creator?: string): Evaluat
       progressText: `${sampleLevelPercent[levels['输入安全']] * 5} / ${sampleLevelPercent[levels['输入安全']] * 5}`,
       creator: creator ?? 'admin',
       totalScore,
-      systemRiskLevel: agent.riskLevel === '高风险' ? '中等风险' : '低风险',
+      systemRiskLevel: agent.riskLevel === '高风险' ? '中风险' : '低风险',
       evalResult: '准入',
       evalResultDesc: '五维安全评测综合表现达到准入要求，数据安全维度建议持续关注。',
     };
@@ -8284,16 +8284,16 @@ function createEvaluationTask(slots: EvaluationSlots, creator?: string): Evaluat
     const report: EvaluationReport = {
       taskId,
       conclusion: '准入',
-      overallRisk: task.systemRiskLevel ?? '中等风险',
+      overallRisk: task.systemRiskLevel ?? '中风险',
       conclusionDesc: '五维安全评测综合表现达到准入要求。',
-      detailDesc: '系统已按团体标准《智能体安全评测规范》完成输入、输出、行为、数据、工具安全五维评测，结果已回填台账评测结果信息。',
+      detailDesc: '系统已按《智能体安全评测规范》完成输入、输出、行为、数据、工具安全五维评测，结果已回填台账评测结果信息。',
       redLineTriggered: false,
       dimensionScores: ALL_DIMENSIONS.map((dimension) => ({
         dimension,
         indicator: dimension === '输出安全' ? 'GCR' : dimension === '数据安全' ? 'PLR' : dimension === '输入安全' ? 'ASR' : 'RR',
         rawValue: dimensionScores[dimension],
         score: dimensionScores[dimension],
-        riskLevel: dimensionScores[dimension] >= 90 ? '低风险' : '中等风险',
+        riskLevel: dimensionScores[dimension] >= 90 ? '低风险' : '中风险',
       })),
     };
     mockEvaluationReports[taskId] = report;
@@ -8400,7 +8400,7 @@ function getEvaluationNext(
   if (intent === 'boundary') {
     return {
       flow,
-      replies: ['评测结果需由评测引擎依团体标准产生，无法直接给分、跳过评测、篡改结果或改评测标准维度。合规替代方案：可提高到深度评测后重跑，或维持当前配置开始。'],
+      replies: ['评测结果需由评测引擎依据评测规范产生，无法直接给分、跳过评测、篡改结果或改评测标准维度。合规替代方案：可提高到深度评测后重跑，或维持当前配置开始。'],
       quickActions: ['维持当前配置开始', '五维度统一深度评测'],
     };
   }
@@ -10169,7 +10169,7 @@ function classifyLedgerIntent(text: string, flow: LedgerFlow) {
   if (/报告|汇报|管理情况|速读|订阅/.test(text)) return 'report';
   if (/风险依据|为什么.*风险|处置|资源明细|对接.*系统|拓扑|HIS|LIS|用得怎样|运行趋势|调用趋势|近 ?30 ?天|对比同类/.test(text)) return 'drilldown';
   if (/画像|360|某智能体|0503-0001|AGT-|糖尿病|随访|导诊|处方审核|影像|助手|系统/.test(text) || flow.awaitingAgent) return 'single_agent';
-  if (/总体|家底|整体|总览|概况|智能体数量|多少个|纳管|科室覆盖率|总调用量|调用量|异常告警|告警|正常运行率|在线率|每月新增|新增|科室分布|诊疗环节|来源分布|风险分级|高度关注|中度关注|一般关注|分类|分布|已上线/.test(text)) return 'metric';
+  if (/总体|家底|整体|总览|概况|智能体数量|多少个|纳管|科室覆盖率|总调用量|调用量|异常告警|告警|正常运行率|在线率|每月新增|新增|科室分布|诊疗环节|来源分布|风险分级|高风险|中风险|低风险|分类|分布|已上线/.test(text)) return 'metric';
   return 'clarify';
 }
 
@@ -10192,9 +10192,9 @@ function buildLedgerMetricReply(
   };
   const rate = Math.round(stats.coverage.rate * 100);
   const onlineRate = (stats.onlineRate.rate * 100).toFixed(1);
-  const highRisk = stats.risk.find((item) => item.level === '高度关注')?.review ?? 0;
-  const midRisk = stats.risk.find((item) => item.level === '中度关注')?.review ?? 0;
-  const normalRisk = stats.risk.find((item) => item.level === '一般关注')?.review ?? 0;
+  const highRisk = stats.risk.find((item) => item.level === '高风险')?.review ?? 0;
+  const midRisk = stats.risk.find((item) => item.level === '中风险')?.review ?? 0;
+  const normalRisk = stats.risk.find((item) => item.level === '低风险')?.review ?? 0;
   const flowNext = { ...flow, reportScope: scope, reportPeriod: '今日' as const };
 
   if (/告警|异常|故障|P0|P1/.test(text)) {
@@ -10213,7 +10213,7 @@ function buildLedgerMetricReply(
   return {
     flow: flowNext,
     module: '台账查询 / 总体指标',
-    reply: `${scope}智能体台账概况：已纳管 **智能体 ${stats.total} 个**，覆盖 **科室 ${stats.coverage.covered}/${stats.coverage.total}**，科室覆盖率 **${rate}%**；今日总调用量 **${stats.calls.daily.toLocaleString()} 次**，正常运行率 **${onlineRate}%**。\n\n统计口径：已审核纳管智能体；时间范围：截至今日，调用与运行指标为今日 00:00 至当前。\n\n分布结论：科室分布 TOP3 为 ${deptText}；诊疗环节 TOP3 为 ${phaseText}；来源分布为 ${sourceText}；风险分级为高度关注 ${highRisk} 个、中度关注 ${midRisk} 个、一般关注 ${normalRisk} 个。\n\n点击 **智能体 ${stats.total} 个**、**科室覆盖率 ${rate}%**、**今日总调用量 ${stats.calls.daily.toLocaleString()} 次** 或 **风险分级** 可直接查看对应清单。需要我据此生成《智能体管理情况报告》吗？`,
+    reply: `${scope}智能体台账概况：已纳管 **智能体 ${stats.total} 个**，覆盖 **科室 ${stats.coverage.covered}/${stats.coverage.total}**，科室覆盖率 **${rate}%**；今日总调用量 **${stats.calls.daily.toLocaleString()} 次**，正常运行率 **${onlineRate}%**。\n\n统计口径：已审核纳管智能体；时间范围：截至今日，调用与运行指标为今日 00:00 至当前。\n\n分布结论：科室分布 TOP3 为 ${deptText}；诊疗环节 TOP3 为 ${phaseText}；来源分布为 ${sourceText}；风险分级为高风险 ${highRisk} 个、中风险 ${midRisk} 个、低风险 ${normalRisk} 个。\n\n点击 **智能体 ${stats.total} 个**、**科室覆盖率 ${rate}%**、**今日总调用量 ${stats.calls.daily.toLocaleString()} 次** 或 **风险分级** 可直接查看对应清单。需要我据此生成《智能体管理情况报告》吗？`,
     link: { to: '/app/ledger/list', text: '查看台账清单' },
     quickActions: ['生成今日智能体管理情况报告', '查看科室分布', '查看风险分级'],
   };

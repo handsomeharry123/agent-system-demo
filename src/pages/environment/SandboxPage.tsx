@@ -19,8 +19,7 @@
  */
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  Tabs,
+import { Tabs,
   Collapse,
   Card,
   Form,
@@ -30,15 +29,14 @@ import {
   Button,
   Space,
   Tag,
-  Table,
   Tooltip,
   Typography,
   Row,
   Col,
   message,
   Modal,
-  Alert,
-} from 'antd';
+  Alert } from 'antd';
+import Table from '../../components/PlatformTable';
 import { QuestionCircleOutlined, ArrowUpOutlined } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
 import PageHeader from '../../components/PageHeader';

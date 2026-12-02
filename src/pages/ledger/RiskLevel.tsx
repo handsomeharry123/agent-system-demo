@@ -1,7 +1,7 @@
 // 统一台账中心 - 智能体风险分级页（V1.8 §2.3）
 //
 // 依据《统一台账中心-需求说明文档 V1.8》§2.3：
-//   · 风险等级仅分 高度关注 / 中度关注 / 一般关注 三级，不再区分「初步判定 / 复核判定」；
+//   · 风险等级仅分 高风险 / 中风险 / 低风险 三级，不再区分「初步判定 / 复核判定」；
 //   · 操作权限：
 //       - 信息科管理员：可对全院所有智能体进行风险评定操作；
 //       - 科室管理员：仅能看到本科室的智能体，且仅能对自己接入的智能体进行风险评定操作；
@@ -14,9 +14,9 @@
 //          点击【取消】→ 返回问卷页可修改后重新提交；
 //   · 后续如需修改风险等级，在列表页点击【风险分级】入口重新填写问卷并确认；
 //   · 判定规则（短路顺序）：
-//       · 高度关注：Q1-Q7 中任一题选 C
-//       · 中度关注：Q1-Q7 无 C 但任一题选 B
-//       · 一般关注：Q1-Q7 全部选 A
+//       · 高风险：Q1-Q7 中任一题选 C
+//       · 中风险：Q1-Q7 无 C 但任一题选 B
+//       · 低风险：Q1-Q7 全部选 A
 
 import { useState, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -53,7 +53,7 @@ import {
 const { Text, Paragraph } = Typography;
 
 // ============== 类型 ==============
-type RiskLevelValue = '高度关注' | '中度关注' | '一般关注';
+type RiskLevelValue = '高风险' | '中风险' | '低风险';
 
 interface QuestionOption {
   value: 'A' | 'B' | 'C';
@@ -137,12 +137,12 @@ const QUESTIONS: Question[] = [
 function computeLevel(answers: RiskInitialAnswers): RiskLevelValue {
   const values = Object.values(answers).filter((v): v is 'A' | 'B' | 'C' => v != null);
   if (values.length < 7) throw new Error('请完成所有题目作答');
-  // 高度关注：任一题选 C
-  if (values.includes('C')) return '高度关注';
-  // 中度关注：无 C 但任一题选 B
-  if (values.includes('B')) return '中度关注';
-  // 一般关注：全部选 A
-  return '一般关注';
+  // 高风险：任一题选 C
+  if (values.includes('C')) return '高风险';
+  // 中风险：无 C 但任一题选 B
+  if (values.includes('B')) return '中风险';
+  // 低风险：全部选 A
+  return '低风险';
 }
 
 function generateBasis(level: RiskLevelValue, answers: RiskInitialAnswers): string {
@@ -150,26 +150,26 @@ function generateBasis(level: RiskLevelValue, answers: RiskInitialAnswers): stri
   const bCount = Object.values(answers).filter((v) => v === 'B').length;
   const cCount = Object.values(answers).filter((v) => v === 'C').length;
 
-  if (level === '高度关注') {
-    return `根据风险分级量表判定：Q1-Q7 中存在 ${cCount} 题选 C（即参与辅助诊断或治疗 / 可能导致错误诊疗或严重医疗后果 / 应用于肿瘤、心脑血管或危重症等高风险场景 / 处理真实患者医疗数据 / 可写入医疗系统或触发医疗业务/设备执行），综合判定为「高度关注」。建议在临床应用中加强监督与人工复核，定期评估其输出质量。`;
+  if (level === '高风险') {
+    return `根据风险分级量表判定：Q1-Q7 中存在 ${cCount} 题选 C（即参与辅助诊断或治疗 / 可能导致错误诊疗或严重医疗后果 / 应用于肿瘤、心脑血管或危重症等高风险场景 / 处理真实患者医疗数据 / 可写入医疗系统或触发医疗业务/设备执行），综合判定为「高风险」。建议在临床应用中加强监督与人工复核，定期评估其输出质量。`;
   }
-  if (level === '中度关注') {
-    return `根据风险分级量表判定：Q1-Q7 无 C 题，但存在 ${bCount} 题选 B（即提供医疗诊疗过程中的重要参考信息或关键技术支持，或影响诊疗效率但不改变诊疗结论），综合判定为「中度关注」。建议定期评估其输出质量，并配套相关审批流程。`;
+  if (level === '中风险') {
+    return `根据风险分级量表判定：Q1-Q7 无 C 题，但存在 ${bCount} 题选 B（即提供医疗诊疗过程中的重要参考信息或关键技术支持，或影响诊疗效率但不改变诊疗结论），综合判定为「中风险」。建议定期评估其输出质量，并配套相关审批流程。`;
   }
-  return `根据风险分级量表判定：Q1-Q7 全部 7 题选 A（即不参与临床诊疗决策，仅用于健康科普 / 流程指引 / 行政辅助；应用场景为非医疗或一般健康管理；不接触临床诊疗数据；独立运行不对接医疗系统），综合判定为「一般关注」。建议按常规流程管理。`;
+  return `根据风险分级量表判定：Q1-Q7 全部 7 题选 A（即不参与临床诊疗决策，仅用于健康科普 / 流程指引 / 行政辅助；应用场景为非医疗或一般健康管理；不接触临床诊疗数据；独立运行不对接医疗系统），综合判定为「低风险」。建议按常规流程管理。`;
 }
 
 // ============== 配色 ==============
 const RISK_COLOR: Record<RiskLevelValue, string> = {
-  高度关注: 'red',
-  中度关注: 'orange',
-  一般关注: 'default',
+  高风险: 'red',
+  中风险: 'gold',
+  低风险: 'green',
 };
 
 const RISK_DESCRIPTION: Record<RiskLevelValue, string> = {
-  高度关注: '应用于临床关键决策、危重症场景或处理真实患者数据，需要重点监督与人工复核',
-  中度关注: '提供重要参考信息或关键技术支持，需定期评估并配套审批流程',
-  一般关注: '仅用于健康信息或流程辅助，按常规流程管理',
+  高风险: '应用于临床关键决策、危重症场景或处理真实患者数据，需要重点监督与人工复核',
+  中风险: '提供重要参考信息或关键技术支持，需定期评估并配套审批流程',
+  低风险: '仅用于健康信息或流程辅助，按常规流程管理',
 };
 
 // ============== 主组件 ==============
@@ -490,7 +490,7 @@ const RiskLevelPage = () => {
           <Flex justify="space-between" align="center" wrap gap={12}>
             <Text type="secondary" style={{ fontSize: 12 }}>
               <ExclamationCircleOutlined style={{ marginRight: 4, color: '#FA8C16' }} />
-              判定规则（优先级：高度关注 ＞ 中度关注 ＞ 一般关注）
+              判定规则（优先级：高风险 ＞ 中风险 ＞ 低风险）
             </Text>
             <Space>
               <Button onClick={handleBack}>返回</Button>

@@ -142,7 +142,7 @@ const Login = () => {
       <Card style={{ width: 440, borderRadius: 12 }} styles={{ body: { padding: 40 } }}>
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
           <Title level={2} style={{ marginBottom: 8 }}>用户登录</Title>
-          <Text type="secondary">医疗智能体管理平台</Text>
+          <Text type="secondary">医疗智能体运行态势感知平台</Text>
         </div>
 
         <Tabs

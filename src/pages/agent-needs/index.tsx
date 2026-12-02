@@ -11,21 +11,19 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import {
-  Button,
+import { Button,
   Card,
   Empty,
   Input,
   Modal,
   Select,
   Space,
-  Table,
   Tabs,
   Tag,
   Tooltip,
   Typography,
-  message,
-} from 'antd';
+  message } from 'antd';
+import Table from '../../components/PlatformTable';
 import type { ColumnsType } from 'antd/es/table';
 import {
   DeleteOutlined,

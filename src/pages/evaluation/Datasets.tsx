@@ -8,21 +8,19 @@
 // =============================================================================
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Button,
   Input,
   Select,
   Tag,
-  Table,
   Switch,
   Space,
   Modal,
   message,
   Tooltip,
   Typography,
-  Dropdown,
-} from 'antd';
+  Dropdown } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   SearchOutlined,
   UploadOutlined,

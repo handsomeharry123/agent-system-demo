@@ -56,8 +56,8 @@ const PortalLayout = () => {
             <Avatar shape="square" size={40} style={{ background: '#1677FF' }}>
               AI
             </Avatar>
-            <span style={{ fontSize: 18, fontWeight: 600, color: '#333' }}>
-              医疗智能体平台
+            <span style={{ fontSize: 18, fontWeight: 600, color: '#333', whiteSpace: 'nowrap' }}>
+              医疗智能体运行态势感知平台
             </span>
           </div>
           <Menu
@@ -98,7 +98,7 @@ const PortalLayout = () => {
           <div>
             <h4 style={{ color: '#fff', marginBottom: 16 }}>平台介绍</h4>
             <p style={{ color: 'rgba(255,255,255,0.65)', lineHeight: 1.8 }}>
-              医疗智能体管理平台致力于提供安全、可靠的AI智能体接入与管理服务。
+              医疗智能体运行态势感知平台致力于提供安全、可靠的AI智能体接入与管理服务。
             </p>
           </div>
           <div>
@@ -135,7 +135,7 @@ const PortalLayout = () => {
             color: 'rgba(255,255,255,0.45)',
           }}
         >
-          © 2024 医疗智能体管理平台 版权所有
+          © 2024 医疗智能体运行态势感知平台 版权所有
         </div>
       </Footer>
     </Layout>

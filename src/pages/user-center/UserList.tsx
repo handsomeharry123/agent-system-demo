@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Button, Card, Form, Modal, Select, Space, Table, Tag, message } from 'antd';
+import { Button, Card, Form, Modal, Select, Space, Tag, message } from 'antd';
+import Table from '../../components/PlatformTable';
 import type { ColumnsType } from 'antd/es/table';
 import { CheckCircleOutlined, DeleteOutlined, EditOutlined, ExportOutlined, PlusOutlined, StopOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';

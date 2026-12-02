@@ -1,7 +1,8 @@
 import { createPortal } from 'react-dom';
 import TraceWelcome from './TraceWelcome';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Button, Checkbox, Collapse, Drawer, Input, InputNumber, Modal, Popconfirm, Pagination, Radio, Switch, Select, Slider, Space, Table, Tabs, Tag, Tooltip, Typography, message } from 'antd';
+import { Button, Checkbox, Collapse, Drawer, Input, InputNumber, Modal, Popconfirm, Pagination, Radio, Switch, Select, Slider, Space, Tabs, Tag, Tooltip, Typography, message } from 'antd';
+import Table from '../../components/PlatformTable';
 import { InfoCircleOutlined, CopyOutlined, ReloadOutlined, SettingOutlined, ShareAltOutlined, ExpandOutlined, ApartmentOutlined, RobotOutlined, ToolOutlined } from '@ant-design/icons';
 import './TraceAnalysis.css';
 import TraceTimePicker from './TraceTimePicker';

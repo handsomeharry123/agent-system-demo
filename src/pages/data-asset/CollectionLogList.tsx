@@ -6,10 +6,8 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Tabs,
-  Table,
   Tag,
   Typography,
   Button,
@@ -19,8 +17,8 @@ import {
   DatePicker,
   message,
   Drawer,
-  Tooltip,
-} from 'antd';
+  Tooltip } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   ArrowLeftOutlined,
   ReloadOutlined,

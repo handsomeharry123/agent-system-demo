@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Button, Checkbox, Modal, Space, Table, Tag, Typography, message, Select, Divider } from 'antd';
+import { Button, Checkbox, Modal, Space, Tag, Typography, message, Select, Divider } from 'antd';
+import Table from '../../components/PlatformTable';
 import { ApiOutlined, DeleteOutlined, EditOutlined, PlusOutlined, SettingOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import type { ColumnsType } from 'antd/es/table';

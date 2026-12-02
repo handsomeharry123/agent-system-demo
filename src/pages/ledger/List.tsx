@@ -11,13 +11,11 @@
 //     · 更多下拉：查看详情 / 编辑 / 禁用 / 查看资源申请 / 创建评测任务 / 查看监控告警
 //   · 6 维筛选：所属科室 / 诊疗环节 / 智能体来源 / 风险分级 / 接入方式 / 运行状态
 //   · 智能体来源：自研 / 第三方 / 合作研发（V1.8 命名口径）
-//   · 风险分级 Tag 形态（V1.8 #10）：高度关注 / 中度关注 / 一般关注（不再区分初/复）
+//   · 风险分级 Tag 形态（V1.8 #10）：高风险 / 中风险 / 低风险（不再区分初/复）
 
 import React, { useMemo, useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import {
-  Card,
-  Table,
+import { Card,
   Button,
   Space,
   Input,
@@ -39,8 +37,8 @@ import {
   Typography,
   Segmented,
   Pagination,
-  Avatar,
-} from 'antd';
+  Avatar } from 'antd';
+import Table from '../../components/PlatformTable';
 import type { MenuProps } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import {
@@ -101,9 +99,9 @@ const SOURCE_COLOR_MAP: Record<string, string> = {
 
 // V1.7 §2.1 #10 风险分级 Tag：高度(red) / 中度(orange) / 一般(default)；6 枚举含初/复
 const RISK_TAG: Record<string, { color: string; tag: string }> = {
-  高度关注: { color: 'red', tag: '高度关注' },
-  中度关注: { color: 'orange', tag: '中度关注' },
-  一般关注: { color: 'default', tag: '一般关注' },
+  高风险: { color: 'red', tag: '高风险' },
+  中风险: { color: 'gold', tag: '中风险' },
+  低风险: { color: 'green', tag: '低风险' },
 };
 
 const RUNTIME_STATUS_COLOR: Record<string, string> = {
@@ -180,19 +178,16 @@ const LedgerList = () => {
   // 推送日(每日 + 每周共享;0=周日,1=周一...6=周六),默认周一~周五
   const [pushDays, setPushDays] = useState<number[]>([1, 2, 3, 4, 5]);
   const [monthlyPushDay, setMonthlyPushDay] = useState(1);
-  const [emailEnabled, setEmailEnabled] = useState(false);
-  const [contactName, setContactName] = useState(authUser?.name ?? currentUser.name);
-  const [contactEmail, setContactEmail] = useState(authUser?.email ?? '');
+  const [emailEnabled, setEmailEnabled] = useState(true);
+  const [phoneEnabled, setPhoneEnabled] = useState(true);
+  const [smsEnabled, setSmsEnabled] = useState(true);
   // 历史报告多选导出
   const [selectedReportIds, setSelectedReportIds] = useState<string[]>([]);
 
   // 历史报告 mock：抽屉打开时取数
   const subscriptionHistory = useMemo(() => getSubscriptionHistoryReports(), []);
-  const emailValid = /^\S+@\S+\.\S+$/.test(contactEmail.trim());
   const needsWeekday = briefingFreq === 'weekly';
-  const subscriptionValid =
-    (!needsWeekday || pushDays.length > 0) &&
-    (!emailEnabled || (contactName.trim().length > 0 && emailValid));
+  const subscriptionValid = !needsWeekday || pushDays.length > 0;
 
   // 从 URL 预筛（总览页 → 列表页的预筛状态）
   useEffect(() => {
@@ -635,7 +630,7 @@ const LedgerList = () => {
       dataIndex: 'riskLevel',
       key: 'riskLevel',
       width: 110,
-      // V1.8 §2.1 #10：仅 高度关注 / 中度关注 / 一般关注 三级，不再区分初/复
+      // V1.8 §2.1 #10：仅 高风险 / 中风险 / 低风险 三级，不再区分初/复
       render: (val: string) => {
         const meta = RISK_TAG[val];
         if (!meta) return <Text type="secondary">未分级</Text>;
@@ -706,7 +701,7 @@ const LedgerList = () => {
               allowClear
               showSearch
               style={{ width: '100%' }}
-              options={ENUMS.department.map((d) => ({ label: d, value: d }))}
+              options={ENUMS.department.map((d) => ({ label: RISK_TAG[d]?.tag ?? d, value: d }))}
               value={filters.department}
               onChange={(v) => setFilters((f) => ({ ...f, department: v }))}
             />
@@ -716,7 +711,7 @@ const LedgerList = () => {
               placeholder="诊疗环节"
               allowClear
               style={{ width: '100%' }}
-              options={ENUMS.diagnosisPhase.map((d) => ({ label: d, value: d }))}
+              options={ENUMS.diagnosisPhase.map((d) => ({ label: RISK_TAG[d]?.tag ?? d, value: d }))}
               value={filters.diagnosisPhase}
               onChange={(v) => setFilters((f) => ({ ...f, diagnosisPhase: v }))}
             />
@@ -726,7 +721,7 @@ const LedgerList = () => {
               placeholder="智能体来源"
               allowClear
               style={{ width: '100%' }}
-              options={['自研', '第三方', '合作研发'].map((d) => ({ label: d, value: d }))}
+              options={['自研', '第三方', '合作研发'].map((d) => ({ label: RISK_TAG[d]?.tag ?? d, value: d }))}
               value={filters.sourceType}
               onChange={(v) => setFilters((f) => ({ ...f, sourceType: v }))}
             />
@@ -738,7 +733,7 @@ const LedgerList = () => {
                   placeholder="风险分级"
                   allowClear
                   style={{ width: '100%' }}
-                  options={['高度关注', '中度关注', '一般关注'].map((d) => ({ label: d, value: d }))}
+                  options={['高风险', '中风险', '低风险'].map((d) => ({ label: RISK_TAG[d]?.tag ?? d, value: d }))}
                   value={filters.riskLevel}
                   onChange={(v) => setFilters((f) => ({ ...f, riskLevel: v }))}
                 />
@@ -748,7 +743,7 @@ const LedgerList = () => {
                   placeholder="接入方式"
                   allowClear
                   style={{ width: '100%' }}
-                  options={ENUMS.accessType.map((d) => ({ label: d, value: d }))}
+                  options={ENUMS.accessType.map((d) => ({ label: RISK_TAG[d]?.tag ?? d, value: d }))}
                   value={filters.accessType}
                   onChange={(v) => setFilters((f) => ({ ...f, accessType: v }))}
                 />
@@ -758,7 +753,7 @@ const LedgerList = () => {
                   placeholder="运行状态"
                   allowClear
                   style={{ width: '100%' }}
-                  options={['在线', '离线', '禁用', '异常'].map((d) => ({ label: d, value: d }))}
+                  options={['在线', '离线', '禁用', '异常'].map((d) => ({ label: RISK_TAG[d]?.tag ?? d, value: d }))}
                   value={filters.runtimeStatus}
                   onChange={(v) => setFilters((f) => ({ ...f, runtimeStatus: v }))}
                 />
@@ -1129,27 +1124,14 @@ const LedgerList = () => {
                       <Checkbox checked={emailEnabled} onChange={(e) => setEmailEnabled(e.target.checked)}>
                         邮箱
                       </Checkbox>
+                      <Checkbox checked={phoneEnabled} onChange={(e) => setPhoneEnabled(e.target.checked)}>
+                        电话
+                      </Checkbox>
+                      <Checkbox checked={smsEnabled} onChange={(e) => setSmsEnabled(e.target.checked)}>
+                        短信
+                      </Checkbox>
                     </div>
-                    {emailEnabled && (
-                      <Space direction="vertical" size={10} style={{ width: '100%', marginTop: 12 }}>
-                        <Input
-                          addonBefore="联系人名称"
-                          value={contactName}
-                          onChange={(e) => setContactName(e.target.value)}
-                          placeholder="请输入联系人名称"
-                        />
-                        <Input
-                          addonBefore="邮箱地址"
-                          value={contactEmail}
-                          onChange={(e) => setContactEmail(e.target.value)}
-                          status={contactEmail.length > 0 && !emailValid ? 'error' : undefined}
-                          placeholder="请输入邮箱地址"
-                        />
-                        {contactEmail.length > 0 && !emailValid && (
-                          <Text type="danger" style={{ fontSize: 12 }}>请输入正确的邮箱地址</Text>
-                        )}
-                      </Space>
-                    )}
+
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'center', marginTop: 8 }}>
@@ -1175,7 +1157,7 @@ const LedgerList = () => {
                         if (briefingFreq === 'monthly') {
                           parts.push(`每月${monthlyPushDay}日`);
                         }
-                        const channels = emailEnabled ? `站内信 + 邮箱（${contactEmail.trim()}）` : '站内信';
+                        const channels = ['站内信', emailEnabled && '邮箱', phoneEnabled && '电话', smsEnabled && '短信'].filter(Boolean).join(' + ');
                         message.success(
                           `设置已保存: ${parts.join(' + ')} · ${channels} · ${isPlatformAdmin ? '全院' : '本科室'}`,
                         );

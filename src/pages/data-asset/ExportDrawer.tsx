@@ -7,8 +7,7 @@
  *   - dataset == null：从 D1.1 顶部「导出任务与下载记录」打开的全局视图
  */
 import { useMemo, useState } from 'react';
-import {
-  Drawer,
+import { Drawer,
   Tabs,
   Form,
   Select,
@@ -18,7 +17,6 @@ import {
   Radio,
   Switch,
   Button,
-  Table,
   Tag,
   Space,
   Typography,
@@ -27,8 +25,8 @@ import {
   Modal,
   Alert,
   Tooltip,
-  Empty,
-} from 'antd';
+  Empty } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   DownloadOutlined,
   ReloadOutlined,

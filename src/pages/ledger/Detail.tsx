@@ -11,7 +11,7 @@
 //   · 评测结果信息（V1.8 §2.2.5）：总分 + 安全性各维度得分 + 多次评测结果趋势图；
 //   · 顶栏操作：【← 返回】【编辑/取消/保存(编辑态)】【禁用/启用】【风险分级】；
 //   · 风险分级 / 运行状态 / 接入时间 / 上线时间 不可编辑；
-//   · 风险等级：仅 高度关注 / 中度关注 / 一般关注（V1.8 不再区分初/复）。
+//   · 风险等级：仅 高风险 / 中风险 / 低风险（V1.8 不再区分初/复）。
 
 import { useState, useMemo, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
@@ -102,9 +102,9 @@ const SOURCE_DISPLAY: Record<string, string> = {
 
 // V1.8 风险分级配色（仅三级，无初/复区分）
 const RISK_COLOR: Record<string, string> = {
-  高度关注: 'red',
-  中度关注: 'orange',
-  一般关注: 'default',
+  高风险: 'red',
+  中风险: 'gold',
+  低风险: 'green',
 };
 
 // ============== 风险标签（V1.8 单级，不带初/复角标）==============
@@ -117,7 +117,7 @@ const RiskTag: React.FC<{
     return <Tag color="default">— 未分级</Tag>;
   }
   const color = RISK_COLOR[level] || 'default';
-  const tag = <Tag color={color}>{level}</Tag>;
+  const tag = <Tag color={color}>{({ 高风险: '高风险', 中风险: '中风险', 低风险: '低风险' } as Record<string, string>)[level] ?? level}</Tag>;
   if (!drawer) return tag;
   const basis = agent.riskBasis || agent.riskReviewBasis;
   return (

@@ -14,8 +14,7 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Tabs,
   Row,
   Col,
@@ -29,12 +28,11 @@ import {
   InputNumber,
   Drawer,
   Tag,
-  Table,
   message,
   Modal,
   Tooltip,
-  Alert,
-} from 'antd';
+  Alert } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   UserOutlined,
   DatabaseOutlined,

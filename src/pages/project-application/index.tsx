@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import {
-  Button,
+import { Button,
   Card,
   Col,
   Descriptions,
@@ -16,12 +15,11 @@ import {
   Row,
   Select,
   Space,
-  Table,
   Tabs,
   Tag,
   Typography,
-  Upload,
-} from 'antd';
+  Upload } from 'antd';
+import Table from '../../components/PlatformTable';
 import type { ColumnsType } from 'antd/es/table';
 import type { UploadFile } from 'antd';
 import html2canvas from 'html2canvas';

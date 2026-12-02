@@ -9,21 +9,19 @@ import {
   PlusOutlined,
   SearchOutlined,
 } from '@ant-design/icons';
-import {
-  Button,
+import { Button,
   Dropdown,
   Input,
   Modal,
   Select,
   Space,
   Switch,
-  Table,
   Tabs,
   Tag,
   Tooltip,
   Typography,
-  message,
-} from 'antd';
+  message } from 'antd';
+import Table from '../../components/PlatformTable';
 import type { ColumnsType } from 'antd/es/table';
 import { useNavigate } from 'react-router-dom';
 import PageHeader from '../../components/PageHeader';

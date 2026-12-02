@@ -10,8 +10,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import {
-  Button,
+import { Button,
   Card,
   Checkbox,
   Form,
@@ -20,11 +19,10 @@ import {
   Radio,
   Select,
   Space,
-  Table,
   Tag,
   Typography,
-  message,
-} from 'antd';
+  message } from 'antd';
+import Table from '../../components/PlatformTable';
 import { ThunderboltOutlined } from '@ant-design/icons';
 import { useAuth } from '../../hooks/useAuth';
 import { departmentOptions } from '../../mock/departments';

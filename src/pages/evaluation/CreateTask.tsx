@@ -1,7 +1,7 @@
 // =============================================================================
 // 新建 / 编辑评测任务页（V1.9 §三 · 3.2）
 //   · 字段：智能体（编号 / 名称 / 版本 / 科室 / 风险等级 取自台账）、
-//           评测标准（团体标准《智能体安全评测规范》默认带入）、
+//           评测标准（《智能体安全评测规范》默认带入）、
 //           评测维度（全量覆盖：输入安全 / 输出安全 / 行为安全 / 数据安全 / 工具安全）、
 //           测试样本量（V1.9：三档滑动条，类似调节音量的左右滑动组件，
 //                       在三档间切换，默认选中「快速评测」档位，
@@ -18,6 +18,8 @@ import {
   Typography,
   Form,
   Select,
+  Row,
+  Col,
   Slider,
   message,
   Modal,
@@ -45,7 +47,7 @@ import { useSmartDraft } from '../agent-center/smart/store';
 
 const { Text } = Typography;
 
-const EVAL_STANDARD = '团体标准《智能体安全评测规范》';
+const EVAL_STANDARD = '《智能体安全评测规范》';
 
 // V1.9 §3.2 测试样本量：三档滑动条（类似调节音量的左右滑动组件）
 //   · 三档位（slider value）→ 测试样本量档位
@@ -86,6 +88,10 @@ const CreateTask = () => {
 
   // 选中的智能体
   const [selectedAgentId, setSelectedAgentId] = useState<string | undefined>(matchedAgent?.id);
+  const [department, setDepartment] = useState<string | undefined>(matchedAgent?.department);
+  const departmentOptions = Array.from(new Set(mockAgents.map((agent) => agent.department))).map((value) => ({
+    value, label: `${value}（${mockAgents.filter((agent) => agent.department === value).length}）`,
+  }));
   // 评测维度：全量覆盖 5 个维度,无需用户选择
   const selectedDims: EvalDimension[] = ALL_DIMENSIONS;
   // 测试样本量（任务级统一一档；V1.9：默认「快速评测」）
@@ -128,18 +134,19 @@ const CreateTask = () => {
   // 智能体下拉
   const agentOptions = useMemo(
     () =>
-      mockAgents.map((a) => ({
+      mockAgents.filter((a) => a.department === department).map((a) => ({
         label: `${a.name}（${a.type} · ${a.department}）`,
         value: a.id,
         agent: a,
       })),
-    []
+    [department]
   );
 
   // 预填：编辑草稿/撤销
   useEffect(() => {
     if (!presetTask) return;
     setSelectedAgentId(presetTask.agentId);
+    setDepartment(mockAgents.find((agent) => agent.id === presetTask.agentId)?.department);
     setSampleLevel(presetTask.sampleLevel);
     form.setFieldsValue({
       agentId: presetTask.agentId,
@@ -275,6 +282,26 @@ const CreateTask = () => {
       <Form form={form} layout="vertical">
         {/* 评测对象 */}
         <Card style={{ marginTop: 16 }} title="评测对象">
+          <Text type="secondary" style={{ display: 'block', marginBottom: 20 }}>先选择所属科室，再选择需要评测的智能体。</Text>
+          <Row gutter={[24, 0]} style={{ maxWidth: 1040 }}>
+            <Col xs={24} md={9}>
+              <Form.Item label="所属科室" required>
+                <Select
+                  value={department}
+                  placeholder="请选择科室"
+                  showSearch
+                  allowClear
+                  optionFilterProp="label"
+                  options={departmentOptions}
+                  onChange={(value) => {
+                    setDepartment(value);
+                    setSelectedAgentId(undefined);
+                    form.setFields([{ name: 'agentId', value: undefined, errors: [] }]);
+                  }}
+                />
+              </Form.Item>
+            </Col>
+            <Col xs={24} md={15}>
           {/* V2.7: 顶部 Alert 横幅已移除(命中时静默预填,未命中时留空让用户选择) */}
           <Form.Item
             name="agentId"
@@ -283,9 +310,12 @@ const CreateTask = () => {
             rules={[{ required: true, message: '请选择智能体' }]}
           >
             <Select
-              placeholder="请选择智能体"
+              placeholder={department ? '请选择智能体，可输入名称搜索' : '请先选择科室'}
+              disabled={!department}
+              allowClear
+              notFoundContent="该科室暂无匹配的智能体"
               showSearch
-              style={{ width: 460 }}
+              style={{ width: '100%' }}
               filterOption={(input, option) =>
                 String(option?.label ?? '').toLowerCase().includes(input.toLowerCase())
               }
@@ -293,6 +323,9 @@ const CreateTask = () => {
               onChange={handleAgentChange}
             />
           </Form.Item>
+
+            </Col>
+          </Row>
 
           {currentAgent && (
             <Card size="small" style={{ background: '#FAFAFA', marginTop: 8 }}>

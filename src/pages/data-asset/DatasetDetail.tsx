@@ -4,8 +4,7 @@
  */
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Tabs,
   Tag,
   Typography,
@@ -14,15 +13,14 @@ import {
   Row,
   Col,
   Statistic,
-  Table,
   Empty,
   Input,
   Modal,
   Form,
   message,
   Tooltip,
-  Alert,
-} from 'antd';
+  Alert } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   ArrowLeftOutlined,
   EditOutlined,

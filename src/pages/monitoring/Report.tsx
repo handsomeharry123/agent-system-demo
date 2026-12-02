@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { Button, Card, Col, Row, Space, Table, Tag, Typography, message } from 'antd';
+import { Button, Card, Col, Row, Space, Tag, Typography, message } from 'antd';
+import Table from '../../components/PlatformTable';
 import { DownloadOutlined, EyeOutlined, FileTextOutlined, LeftOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { jsPDF } from 'jspdf';
@@ -269,7 +270,7 @@ const MonitoringReport = () => {
         <Paragraph>
           {isItAdmin
             ? '建议实施高峰期资源保障专项、开展知识库补链行动、完善成本配额管理、强化安全纵深防御。'
-            : '建议配合信息科完成接口治理与性能优化，组织低采纳率智能体使用反馈评议，提交GPU配额评估申请，并持续落实高度关注类智能体输出人工复核。'}
+            : '建议配合信息科完成接口治理与性能优化，组织低采纳率智能体使用反馈评议，提交GPU配额评估申请，并持续落实高风险类智能体输出人工复核。'}
         </Paragraph>
 
         <Paragraph style={{ textAlign: 'right' }}>

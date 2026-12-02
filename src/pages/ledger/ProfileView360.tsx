@@ -63,9 +63,9 @@ const SOURCE_DISPLAY: Record<string, string> = {
 type MonitorRange = 'daily' | 'weekly' | 'monthly' | 'total';
 
 const riskColor: Record<string, string> = {
-  高度关注: '#ff4d4f',
-  中度关注: '#faad14',
-  一般关注: '#40a9ff',
+  高风险: '#ff4d4f',
+  中风险: '#faad14',
+  低风险: '#52c41a',
   待分级: '#8c8c8c',
   待复核: '#faad14',
 };
@@ -637,7 +637,7 @@ const ProfileView360: React.FC<ProfileView360Props> = ({ agent }) => {
                 />
                 <BasicStatusCard label="智能体名称" value={agent.name} tone="#69c0ff" />
                 <BasicStatusCard label="版本" value={agent.version} tone="#b37feb" />
-                <BasicStatusCard label="风险分级" value={agent.riskLevel} tone={riskColor[agent.riskLevel] ?? '#35f2ff'} />
+                <BasicStatusCard label="风险分级" value={({ 高风险: '高风险', 中风险: '中风险', 低风险: '低风险' } as Record<string, string>)[agent.riskLevel] ?? agent.riskLevel} tone={riskColor[agent.riskLevel] ?? '#35f2ff'} />
                 <div style={{ gridColumn: '1 / -1' }}>
                   <BasicStatusCard
                     label="运行状态"

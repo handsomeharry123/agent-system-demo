@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Button, Card, Dropdown, Input, Modal, Select, Space, Table, Tabs, Tag, Tooltip, Typography, message } from 'antd';
+import { Button, Card, Dropdown, Input, Modal, Select, Space, Tabs, Tag, Tooltip, Typography, message } from 'antd';
+import Table from '../../../components/PlatformTable';
 import { DeleteOutlined, EditOutlined, EyeOutlined, MoreOutlined, SearchOutlined } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';

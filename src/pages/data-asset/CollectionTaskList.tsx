@@ -13,8 +13,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  Card,
+import { Card,
   Button,
   Space,
   Tag,
@@ -27,10 +26,9 @@ import {
   Input,
   Select,
   DatePicker,
-  Table,
   Empty,
-  type TablePaginationConfig,
-} from 'antd';
+  type TablePaginationConfig } from 'antd';
+import Table from '../../components/PlatformTable';
 import type { ColumnsType } from 'antd/es/table';
 import type { FilterValue } from 'antd/es/table/interface';
 import {

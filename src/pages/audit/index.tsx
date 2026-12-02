@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  App,
+import { App,
   Button,
   Card,
   Checkbox,
@@ -20,14 +19,13 @@ import {
   Select,
   Space,
   Statistic,
-  Table,
   Tabs,
   Tag,
   Timeline,
   Tooltip,
   Typography,
-  Upload,
-} from 'antd';
+  Upload } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   ArrowLeftOutlined,
   ApiOutlined,

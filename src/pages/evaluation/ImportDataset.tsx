@@ -7,8 +7,7 @@
 //   · 「取消」：关闭上传窗口，返回数据集管理页
 // =============================================================================
 import { useState } from 'react';
-import {
-  Card,
+import { Card,
   Button,
   Form,
   Input,
@@ -22,10 +21,9 @@ import {
   Alert,
   Modal,
   Divider,
-  Table,
   DatePicker,
-  Tag,
-} from 'antd';
+  Tag } from 'antd';
+import Table from '../../components/PlatformTable';
 import {
   InboxOutlined,
   DownloadOutlined,

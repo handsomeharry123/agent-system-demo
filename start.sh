@@ -10,7 +10,7 @@ PORT=3002
 
 # 固定使用 3002；不覆盖其他服务。
 if lsof -iTCP:"$PORT" -sTCP:LISTEN -P -n >/dev/null 2>&1; then
-  if curl -fsS "http://localhost:$PORT/" 2>/dev/null | grep -q '<title>医疗智能体管理平台</title>'; then
+  if curl -fsS "http://localhost:$PORT/" 2>/dev/null | grep -q '<title>医疗智能体运行态势感知平台</title>'; then
     echo "✓ 项目已在 http://localhost:$PORT/ 运行"
     exit 0
   fi
@@ -31,7 +31,7 @@ echo "等待启动..."
 # 最多 15s 等待监听
 for i in $(seq 1 15); do
   sleep 1
-  if curl -fsS "http://localhost:$PORT/" 2>/dev/null | grep -q '<title>医疗智能体管理平台</title>'; then
+  if curl -fsS "http://localhost:$PORT/" 2>/dev/null | grep -q '<title>医疗智能体运行态势感知平台</title>'; then
     echo
     echo "✓ 项目已在 http://localhost:$PORT/ 运行 (用时 ${i}s)"
     echo "日志: tail -f $LOG_FILE"

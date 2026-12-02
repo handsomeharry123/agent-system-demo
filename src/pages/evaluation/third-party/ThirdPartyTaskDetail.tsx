@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Button, Card, Descriptions, Space, Table, Tag, message } from 'antd';
+import { Button, Card, Descriptions, Space, Tag, message } from 'antd';
+import Table from '../../../components/PlatformTable';
 import { DownloadOutlined, EyeOutlined, RadarChartOutlined } from '@ant-design/icons';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip as ChartTooltip, XAxis, YAxis } from 'recharts';
