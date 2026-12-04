@@ -37,6 +37,14 @@ import {
 import { useNavigate } from 'react-router-dom';
 import type { AgentMessage, InsightProgress } from './types';
 import { confidenceLevel } from './types';
+import ReactMarkdown from 'react-markdown';
+
+const caseAnalysisMarkdownComponents = {
+  h2: ({ children }: { children?: React.ReactNode }) => <h2 style={{ margin: '0 0 12px', fontSize: 17, lineHeight: 1.4, color: '#172b4d' }}>{children}</h2>,
+  h3: ({ children }: { children?: React.ReactNode }) => <h3 style={{ margin: '16px 0 6px', fontSize: 13, lineHeight: 1.5, color: '#2457a6', fontWeight: 600 }}>{children}</h3>,
+  p: ({ children }: { children?: React.ReactNode }) => <p style={{ margin: '0 0 8px', lineHeight: 1.65 }}>{children}</p>,
+  ul: ({ children }: { children?: React.ReactNode }) => <ul style={{ margin: '4px 0 10px', paddingLeft: 20, lineHeight: 1.65 }}>{children}</ul>,
+};
 
 const { Text } = Typography;
 
@@ -1337,8 +1345,8 @@ const AgentMessageBubble = ({
         !!(welcomeMiniList && welcomeMiniList.rows.length > 0);
       return (
         <div style={wrap}>
-          <div style={needMatchRows.length > 0 ? { ...bubble, maxWidth: '96%', width: 500 } : bubble}>
-            <div>{msg.content}</div>
+          <div style={msg.payload?.caseAnalysis ? { ...bubble, maxWidth: '100%', width: '100%', padding: '14px 16px', lineHeight: 1.65 } : needMatchRows.length > 0 ? { ...bubble, maxWidth: '96%', width: 500 } : bubble}>
+            {msg.payload?.caseAnalysis ? <div className="case-analysis-markdown"><ReactMarkdown components={caseAnalysisMarkdownComponents}>{String(msg.content)}</ReactMarkdown></div> : <div>{msg.content}</div>}
             {hasWelcomeGuides && (
               <div
                 style={{

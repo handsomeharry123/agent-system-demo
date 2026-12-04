@@ -59,6 +59,10 @@ const EvaluationDatasetDetail = () => {
   const navigate = useNavigate();
   const { datasetId } = useParams<{ datasetId: string }>();
   const [searchParams] = useSearchParams();
+  const returnTo = searchParams.get('returnTo');
+  const backTarget = returnTo && /^\/app\/evaluation\/tasks\/[^/]+\/cases\/[^/?]+(?:\?.*)?$/.test(returnTo)
+    ? returnTo
+    : '/app/evaluation/datasets';
   const initialMode = searchParams.get('mode') === 'edit' ? 'edit' : 'view';
   const { currentUser } = useAuth();
   const isAdmin = currentUser?.roles.includes('信息科管理员') ?? false;
@@ -318,7 +322,7 @@ const EvaluationDatasetDetail = () => {
         title={mode === 'edit' ? `编辑数据集：${dataset.name}` : `数据集详情：${dataset.name}`}
         subTitle={`v${dataset.version} · ${dataset.questionCount} 条 · ${dataset.size}`}
         showBack
-        onBack={() => navigate('/app/evaluation/datasets')}
+        onBack={() => navigate(backTarget)}
         extra={
           mode === 'view' ? (
             <Space>

@@ -1,3 +1,4 @@
+import TestCaseDetail from './pages/evaluation/TestCases';
 import TraceAnalysis from './pages/monitoring/TraceAnalysis';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { RouteObject } from 'react-router';
@@ -296,6 +297,7 @@ const routes: RouteObject[] = [
           { path: 'tasks/platform/:platformKey/:id', element: <ThirdPartyTaskDetail /> },
           // 3.3 评测结果详情
           { path: 'tasks/:id/report', element: <EvaluationReport /> },
+          { path: 'tasks/:id/cases/:caseId', element: <TestCaseDetail /> },
           // 3.4 评测结果审核（仅管理员）
           { path: 'tasks/:id/review', element: <TaskReview /> },
           // 评测中进度页（保留 V1.5 用于演示）

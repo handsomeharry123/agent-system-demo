@@ -1,3 +1,4 @@
+import { TestCaseList } from './TestCases';
 // =============================================================================
 // 评测结果详情页（V1.6 §三 · 3.3）
 //   · 3.3.1 智能体基本信息
@@ -9,7 +10,7 @@
 // =============================================================================
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Card,
+import { Card, Tabs, Segmented, Progress, Breadcrumb,
   Button,
   Space,
   Tag,
@@ -210,7 +211,7 @@ const EvaluationReport = () => {
   // ---------------------------------------------------------------------------
   const sortedDimensions = useMemo(() => {
     if (!report) return [];
-    return [...report.dimensionScores].sort((a, b) => b.score - a.score);
+    return [...report.dimensionScores];
   }, [report]);
 
   // 柱状图数据（稳定引用，避免 Column 重复 re-render 触发 G2 重渲导致 state 丢失）
@@ -266,6 +267,8 @@ const EvaluationReport = () => {
   const [previewHtml, setPreviewHtml] = useState<string | null>(null);
   const [previewTitle, setPreviewTitle] = useState('');
   const [generating, setGenerating] = useState(false);
+  const [resultTab, setResultTab] = useState(searchParams.get('resultTab') || 'dimensions');
+  const [historyView, setHistoryView] = useState<string>('表格呈现');
   const reportReady = !!report;
 
   /** 触发 PDF 渲染；返回 blob 或 null（失败时） */
@@ -454,21 +457,11 @@ const EvaluationReport = () => {
   }
 
   return (
-    <div style={{ padding: 24, background: '#F5F5F5', minHeight: '100%' }}>
-      <Card style={{ marginBottom: 16 }}>
-        <Space style={{ width: '100%', justifyContent: 'space-between' }} wrap>
+    <div className="evaluation-report-page" style={{ padding: 24, background: '#e9eef6', minHeight: '100%' }}>
+      <div style={{ marginBottom: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+          <Breadcrumb items={[{ title: <a onClick={goBackToTasks}>评测任务管理</a> }, { title: '评测结果详情' }]} />
           <Space wrap>
-            <Button type="text" icon={<ArrowLeftOutlined />} onClick={goBackToTasks}>
-              返回
-            </Button>
-            <div>
-              <Title level={4} style={{ margin: 0 }}>{task.agentName} 评测结果详情</Title>
-              <Text type="secondary" style={{ fontSize: 13 }}>任务编号：{task.taskNo}</Text>
-            </div>
-            {conclusionTag}
-          </Space>
-          <Space wrap>
-            {task.status === '待审核' && isAdmin && (
+            {(task.status === '待审核' || task.status === '评测完成') && isAdmin && (
               <Button type="primary" icon={<AuditOutlined />} onClick={handleStartReview}>
                 审核
               </Button>
@@ -499,10 +492,9 @@ const EvaluationReport = () => {
               </Button>
             </Tooltip>
           </Space>
-        </Space>
-      </Card>
+      </div>
 
-      <div style={{ marginBottom: 16 }}>
+      <div style={{ marginBottom: 16 }}> 
         <AgentLifecycleProgress
           currentStage={lifecycleStage}
           currentStageCompleted={Boolean(
@@ -521,11 +513,11 @@ const EvaluationReport = () => {
       </div>
 
       {/* 3.3.1 智能体基本信息 */}
-      <Card title="3.3.1 智能体基本信息" style={{ marginBottom: 16 }}>
-        <Descriptions column={{ xs: 1, sm: 2, md: 3 }} size="small">
+      <Card title="智能体基本信息" style={{ marginBottom: 16 }}>
+        <Descriptions column={{ xs: 1, sm: 2, md: 2, lg: 2, xl: 2, xxl: 2 }} size="middle" layout="horizontal">
           <Descriptions.Item label="智能体编号">{task.agentCode}</Descriptions.Item>
           <Descriptions.Item label="智能体名称">
-            <a onClick={() => message.info('跳转智能体详情（演示）')}>{task.agentName}</a>
+            {task.agentName}
           </Descriptions.Item>
           <Descriptions.Item label="智能体版本"><Tag>{task.version}</Tag></Descriptions.Item>
           <Descriptions.Item label="风险分级">
@@ -541,18 +533,12 @@ const EvaluationReport = () => {
 
       {/* 3.3.2 最新评测结果总览 */}
       {report && (
-        <Card title="3.3.2 最新评测结果总览" style={{ marginBottom: 16 }}>
+        <Card title="最新评测结果总览" style={{ marginBottom: 16 }}>
           <Row gutter={16} align="middle">
-            <Col span={4}>
-              <Statistic
-                title="综合得分"
-                value={task.totalScore || 0}
-                precision={1}
-                valueStyle={{ fontSize: 36, color: calcScoreColor(task.totalScore || 0) }}
-                suffix="分"
-              />
+            <Col xs={24} sm={6} lg={4}>
+              <Progress type="circle" percent={task.totalScore ?? 0} size={140} strokeColor={calcScoreColor(task.totalScore ?? 0)} format={() => <div><div style={{ fontSize: 32, color: '#202633' }}>{(task.totalScore ?? 0).toFixed(1)}</div><div style={{ fontSize: 14, color: '#8b95a6', marginTop: 4 }}>综合得分</div></div>} />
             </Col>
-            <Col span={20}>
+            <Col xs={24} sm={18} lg={20}>
               <Space direction="vertical" size={6} style={{ width: '100%' }}>
                 <div>
                   <Text type="secondary" style={{ fontSize: 12 }}>整体风险等级：</Text>
@@ -569,7 +555,7 @@ const EvaluationReport = () => {
                 </div>
                 <div>
                   <Text type="secondary" style={{ fontSize: 12 }}>具体说明：</Text>
-                  <Paragraph style={{ margin: 0, marginTop: 2 }}>{report.detailDesc}</Paragraph>
+                  <Paragraph ellipsis={{ rows: 2, expandable: true, symbol: '查看更多' }} style={{ margin: 0, marginTop: 2 }}>{report.detailDesc}</Paragraph>
                 </div>
               </Space>
             </Col>
@@ -579,17 +565,18 @@ const EvaluationReport = () => {
 
       {/* 3.3.3 最新评测结果详情 */}
       {report && (
-        <Card title="3.3.3 最新评测结果详情" style={{ marginBottom: 16 }}>
-          <Space direction="vertical" size={16} style={{ width: '100%' }}>
-            <div>
-              <Text strong>① 表格呈现：评测维度 / 指标 / 原始值 / 得分 / 评测完成时间（鼠标悬浮行可联动高亮柱状图对应柱子）</Text>
+        <Card style={{ marginBottom: 16 }}>
+          <Tabs activeKey={resultTab} onChange={key => { setResultTab(key); const next = new URLSearchParams(searchParams); next.set('resultTab', key); navigate({ search: next.toString() }, { replace: true }); }} items={[{ key: 'dimensions', label: '维度得分' }, { key: 'chart', label: '得分图表' }, { key: 'indicators', label: '指标明细' }, { key: 'cases', label: '测试用例明细' }]} />
+          {resultTab === 'cases' && <TestCaseList taskId={task.id} />}
+          <Space direction="vertical" size={16} style={{ width: '100%', display: resultTab === 'cases' ? 'none' : undefined }}>
+            <div style={{ display: resultTab === 'chart' ? 'none' : undefined }}>
               <Table
                 style={{ marginTop: 8 }}
                 size="small"
                 pagination={false}
                 rowKey="dimension"
                 dataSource={sortedDimensions}
-                columns={dimColumns}
+                columns={resultTab === 'indicators' ? [ { title: '序号', width: 70, render: (_, __, i) => i + 1 }, dimColumns[0], { title: '指标代码', dataIndex: 'indicator', render: v => <Tag>{v}</Tag> }, { title: '指标名称', dataIndex: 'indicator', render: v => indicatorNameMap[v] }, { title: '权重', render: () => '未提供' }, dimColumns[2], { ...dimColumns[3], title: '得分' }, dimColumns[4] ] : [{ title: '序号', width: 70, render: (_, __, i) => i + 1 }, ...dimColumns]}
                 scroll={{ x: 900 }}
                 onRow={(record) => ({
                   onMouseEnter: () => {
@@ -616,9 +603,8 @@ const EvaluationReport = () => {
                 })}
               />
             </div>
-            <Divider style={{ margin: '8px 0' }} />
-            <div>
-              <Text strong>② 柱状图呈现：各评测维度得分（按从高到低排列）</Text>
+            
+            <div style={{ display: resultTab === 'chart' ? undefined : 'none', width: '100%' }}>
               <div style={{ marginTop: 12 }}>
                 {sortedDimensions.length > 0 ? (
                   <Column
@@ -665,25 +651,23 @@ const EvaluationReport = () => {
       )}
 
       {/* 3.3.4 历次评测结果详情 */}
-      <Card title="3.3.4 历次评测结果详情" style={{ marginBottom: 16 }}>
+      <Card title="历次评测结果详情" extra={<Segmented value={historyView} onChange={v => setHistoryView(String(v))} options={['表格呈现', '折线图呈现']} />} style={{ marginBottom: 16 }}>
         {history.length === 0 ? (
           <Alert type="info" showIcon message="该智能体尚无历次评测记录" />
         ) : (
           <Space direction="vertical" size={16} style={{ width: '100%' }}>
-            <div>
-              <Text strong>① 表格呈现：历次评测时间 / 整体风险 / 各维度得分 / 结论</Text>
+            <div style={{ display: historyView === '表格呈现' ? undefined : 'none' }}>
               <Table
                 style={{ marginTop: 8 }}
                 size="small"
                 pagination={false}
                 dataSource={historyTableData}
-                columns={historyColumns}
+                columns={[{ title: '序号', width: 70, render: (_, __, i) => i + 1 }, ...historyColumns]}
                 scroll={{ x: 800 }}
               />
             </div>
-            <Divider style={{ margin: '8px 0' }} />
-            <div>
-              <Text strong>② 折线图呈现：按评测时间排序，五个维度分别绘制折线</Text>
+            
+            <div style={{ display: historyView === '折线图呈现' ? undefined : 'none' }}>
               <div style={{ marginTop: 12 }}>
                 {lineData.length > 0 ? (
                   <Line

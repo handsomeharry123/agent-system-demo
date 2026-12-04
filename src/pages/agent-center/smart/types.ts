@@ -53,6 +53,7 @@ export interface AgentMessage {
   content: string;
   timestamp: string; // ISO 字符串
   payload?: {
+    caseAnalysis?: boolean;
     fileName?: string;
     fileSize?: number;
     recognitionMode?: 'text' | 'voice';

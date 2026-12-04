@@ -601,6 +601,18 @@ const AgentAssistant = () => {
     setMaterialOffer,
   } = useSmartDraft();
 
+  useEffect(() => {
+    const showCaseAnalysis = (event: Event) => {
+      const detail = (event as CustomEvent<{ name: string; content: string }>).detail;
+      if (!detail?.content) return;
+      setOpen(true);
+      addMessage({ role: 'user', type: 'text', content: `解读测试用例：${detail.name}`, payload: { caseAnalysis: true } });
+      addMessage({ role: 'agent', type: 'text', content: detail.content, payload: { caseAnalysis: true } });
+    };
+    window.addEventListener('evaluation-case-ai-open', showCaseAnalysis);
+    return () => window.removeEventListener('evaluation-case-ai-open', showCaseAnalysis);
+  }, [addMessage]);
+
   const visibleMessages = useMemo(() => {
     const isNeedDraftTab =
       location.pathname === '/app/agent-needs' &&
